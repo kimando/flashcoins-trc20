@@ -1,0 +1,80 @@
+{
+  "network": "Nile testnet",
+  "timestamp": "2026-12-13T12:24:04.567Z",
+  "checks": [
+    {
+      "name": "Contract address",
+      "passed": true,
+      "detail": "TKLYb1gqw1V5K6u97Rt5vKkyLAk5WS5eYt"
+    },
+    {
+      "name": "Deployer address",
+      "passed": true,
+      "detail": "Nile wallet loaded dynamically"
+    },
+    {
+      "name": "Test wallet address",
+      "passed": true,
+      "detail": "TEKvxbNiXS6dEerjjBxr2E66zbe3UhrRuG"
+    },
+    {
+      "name": "Token name",
+      "passed": true,
+      "detail": "TRC-20"
+    },
+    {
+      "name": "Token symbol",
+      "passed": true,
+      "detail": "TRC-20"
+    },
+    {
+      "name": "Decimals",
+      "passed": true,
+      "detail": "6"
+    },
+    {
+      "name": "Total supply readable",
+      "passed": true,
+      "detail": "900000000000.000000"
+    },
+    {
+      "name": "Deployer balance readable",
+      "passed": true,
+      "detail": "899999999900.000000"
+    },
+    {
+      "name": "Test wallet balance readable",
+      "passed": true,
+      "detail": "100.000000"
+    },
+    {
+      "name": "Allowance cleared",
+      "passed": true,
+      "detail": "0.000000"
+    },
+    {
+      "name": "Second-wallet transfer receipt",
+      "passed": true,
+      "detail": "SUCCESS"
+    }
+  ],
+  "contract": "TKLYb1gqw1V5K6u97Rt5vKkyLAk5WS5eYt",
+  "deployer": "TLisYquspuwjqoyKre9DbwH1yz8fMSz8Ki",
+  "testWallet": "TEKvxbNiXS6dEerjjBxr2E66zbe3UhrRuG",
+  "token": {
+    "name": "TRC-20",
+    "symbol": "TRC-20",
+    "decimals": 6
+  },
+  "balances": {
+    "totalSupply": "900000000000.000000",
+    "deployer": "899999999900.000000",
+    "testWallet": "100.000000",
+    "allowance": "0.000000"
+  },
+  "trxBalances": {
+    "deployer": "368.041100",
+    "testWallet": "16.688700"
+  },
+  "overall": "PASS"
+}

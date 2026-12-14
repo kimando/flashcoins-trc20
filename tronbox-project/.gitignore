@@ -1,0 +1,9 @@
+.env
+node_modules/
+build/
+*.log
+current-audit.json
+audit-report.json
+dry-run.json
+.env
+.test-wallet.json

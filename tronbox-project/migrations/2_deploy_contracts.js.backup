@@ -1,0 +1,7 @@
+const TRC20 = artifacts.require("TRC20");
+
+module.exports = async function (deployer) {
+  const recipient = "TLisYquspuwjqoyKre9DbwH1yz8fMSz8Ki";
+
+  await deployer.deploy(TRC20, recipient);
+};
