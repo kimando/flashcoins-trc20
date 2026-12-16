@@ -4,14 +4,14 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node tronbox-project/test-all.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "tronbox": "^4.10.0"
+    "tronbox": "^4.13.0"
   },
   "dependencies": {
     "dotenv": "^18.0.10"

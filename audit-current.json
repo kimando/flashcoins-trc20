@@ -1,6 +1,26 @@
 {
   "auditReportVersion": 2,
   "vulnerabilities": {
+    "@tvmjs/client": {
+      "name": "@tvmjs/client",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "tronweb"
+      ],
+      "effects": [
+        "tronbox"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@tvmjs/client"
+      ],
+      "fixAvailable": {
+        "name": "tronbox",
+        "version": "4.4.0",
+        "isSemVerMajor": true
+      }
+    },
     "axios": {
       "name": "axios",
       "severity": "high",
@@ -210,9 +230,13 @@
       ],
       "range": "1.0.0 - 1.19.0",
       "nodes": [
-        "node_modules/tronweb/node_modules/axios"
+        "node_modules/@tvmjs/client/node_modules/axios"
       ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "tronbox",
+        "version": "4.4.0",
+        "isSemVerMajor": true
+      }
     },
     "diff": {
       "name": "diff",
@@ -244,7 +268,11 @@
       "nodes": [
         "node_modules/diff"
       ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "tronbox",
+        "version": "4.4.0",
+        "isSemVerMajor": true
+      }
     },
     "ethers": {
       "name": "ethers",
@@ -254,13 +282,18 @@
         "ws"
       ],
       "effects": [
+        "tronbox",
         "tronweb"
       ],
       "range": ">=6.0.0-beta.1",
       "nodes": [
         "node_modules/ethers"
       ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "tronbox",
+        "version": "4.4.0",
+        "isSemVerMajor": true
+      }
     },
     "glob": {
       "name": "glob",
@@ -309,7 +342,11 @@
       "nodes": [
         "node_modules/glob"
       ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "tronbox",
+        "version": "4.4.0",
+        "isSemVerMajor": true
+      }
     },
     "minimatch": {
       "name": "minimatch",
@@ -357,7 +394,11 @@
       "nodes": [
         "node_modules/minimatch"
       ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "tronbox",
+        "version": "4.4.0",
+        "isSemVerMajor": true
+      }
     },
     "mocha": {
       "name": "mocha",
@@ -376,7 +417,11 @@
       "nodes": [
         "node_modules/mocha"
       ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "tronbox",
+        "version": "4.4.0",
+        "isSemVerMajor": true
+      }
     },
     "serialize-javascript": {
       "name": "serialize-javascript",
@@ -440,23 +485,32 @@
       "nodes": [
         "node_modules/serialize-javascript"
       ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "tronbox",
+        "version": "4.4.0",
+        "isSemVerMajor": true
+      }
     },
     "tronbox": {
       "name": "tronbox",
       "severity": "high",
       "isDirect": true,
       "via": [
+        "@tvmjs/client",
         "ethers",
         "mocha",
         "tronweb"
       ],
       "effects": [],
-      "range": ">=4.5.0",
+      "range": ">=3.4.1",
       "nodes": [
         "node_modules/tronbox"
       ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "tronbox",
+        "version": "4.4.0",
+        "isSemVerMajor": true
+      }
     },
     "tronweb": {
       "name": "tronweb",
@@ -467,13 +521,19 @@
         "ethers"
       ],
       "effects": [
+        "@tvmjs/client",
         "tronbox"
       ],
       "range": ">=5.3.0",
       "nodes": [
+        "node_modules/@tvmjs/client/node_modules/tronweb",
         "node_modules/tronweb"
       ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "tronbox",
+        "version": "4.4.0",
+        "isSemVerMajor": true
+      }
     },
     "ws": {
       "name": "ws",
@@ -505,7 +565,11 @@
       "nodes": [
         "node_modules/ws"
       ],
-      "fixAvailable": true
+      "fixAvailable": {
+        "name": "tronbox",
+        "version": "4.4.0",
+        "isSemVerMajor": true
+      }
     }
   },
   "metadata": {
@@ -513,17 +577,17 @@
       "info": 0,
       "low": 1,
       "moderate": 3,
-      "high": 6,
+      "high": 7,
       "critical": 0,
-      "total": 10
+      "total": 11
     },
     "dependencies": {
       "prod": 2,
-      "dev": 212,
+      "dev": 236,
       "optional": 1,
       "peer": 0,
       "peerOptional": 0,
-      "total": 213
+      "total": 237
     }
   }
 }

@@ -74,12 +74,88 @@ const bob = TronWeb.address.fromHex(
         amount.toString()
     );
 
-    await token.transferFrom(
-        owner,
-        bob,
-        amount.toString(),
-        { from: owner }
-    );
+    console.log("\n===== TRANSFER DIAGNOSTICS =====");
+
+console.log("Contract:", token.address);
+console.log("Owner:", owner);
+console.log("Bob:", bob);
+
+console.log(
+    "Allowance before:",
+    (await token.allowance(owner, owner)).toString()
+);
+
+console.log(
+    "Owner balance before:",
+    (await token.balanceOf(owner)).toString()
+);
+
+console.log(
+    "Bob balance before:",
+    (await token.balanceOf(bob)).toString()
+);
+
+const transferReceipt = await token.transferFrom(
+    owner,
+    bob,
+    amount.toString(),
+    { from: owner }
+);
+
+console.log("BOB BASE58:", bob);
+
+console.log(
+    "BOB HEX:",
+    TronWeb.address.toHex(bob)
+);
+
+console.log(
+    "TRANSFER RECEIPT:",
+    transferReceipt
+);
+
+const txId = typeof transferReceipt === "string"
+    ? transferReceipt
+    : transferReceipt.txid;
+
+const response = await fetch(
+    "https://nile.trongrid.io/wallet/gettransactioninfobyid",
+    {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            value: txId
+        })
+    }
+);
+
+const txInfo = await response.json();
+
+console.log(
+    "ON-CHAIN TRANSACTION INFO:",
+    JSON.stringify(txInfo, null, 2)
+);
+
+console.log("Transfer receipt:", transferReceipt);
+
+console.log(
+    "Allowance after:",
+    (await token.allowance(owner, owner)).toString()
+);
+
+console.log(
+    "Owner balance after:",
+    (await token.balanceOf(owner)).toString()
+);
+
+console.log(
+    "Bob balance after:",
+    (await token.balanceOf(bob)).toString()
+);
+
+console.log("===== END DIAGNOSTICS =====\n");
 
     const ownerAfter = BigInt(
         (await token.balanceOf(owner)).toString()

@@ -242,19 +242,89 @@ assert.equal(
   "Replacement transaction must fail"
 );
 
-  // Reset before approving the new amount.
-  await token.approve(bob, "0", { from: owner });
+  // Reset allowance and wait for confirmation.
+await token.approve(bob, "0", { from: owner });
 
-  await token.approve(
+let resetAllowance = "";
+
+for (let i = 0; i < 30; i++) {
+    resetAllowance = (
+        await token.allowance(owner, bob)
+    ).toString();
+
+    if (resetAllowance === "0") break;
+
+    await new Promise(resolve =>
+        setTimeout(resolve, 1000)
+    );
+}
+
+assert.equal(
+    resetAllowance,
+    "0",
+    "Allowance must reset to zero before replacement"
+);
+
+
+// Approve the replacement amount.
+const replacementApproval = await token.approve(
     bob,
     replacement.toString(),
     { from: owner }
-  );
+);
 
-  assert.equal(
-    (await token.allowance(owner, bob)).toString(),
-    replacement.toString()
-  );
+const replacementApprovalTxID =
+    typeof replacementApproval === "string"
+        ? replacementApproval
+        : replacementApproval.txid;
+
+assert(
+    replacementApprovalTxID,
+    "Replacement approval transaction ID missing"
+);
+
+// Wait for blockchain confirmation.
+let approvalInfo = {};
+
+for (let i = 0; i < 60; i++) {
+    const response = await fetch(
+        "https://nile.trongrid.io/wallet/gettransactioninfobyid",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                value: replacementApprovalTxID
+            })
+        }
+    );
+
+    approvalInfo = await response.json();
+
+    if (approvalInfo.receipt?.result) break;
+
+    await new Promise(resolve =>
+        setTimeout(resolve, 1000)
+    );
+}
+
+assert.equal(
+    approvalInfo.receipt?.result,
+    "SUCCESS",
+    "Replacement approval must succeed on-chain"
+);
+
+// Verify the final allowance.
+const finalAllowance = (
+    await token.allowance(owner, bob)
+).toString();
+
+assert.equal(
+    finalAllowance,
+    replacement.toString(),
+    "Replacement allowance must be recorded"
+);
 });
 
 });

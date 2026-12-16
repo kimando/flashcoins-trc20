@@ -41,13 +41,30 @@ async function main() {
     throw new Error("PRIVATE_KEY_NILE missing from .env");
   }
 
-  const rawAddress = ARTIFACT.networks?.["3"]?.address;
+  let rawAddress = ARTIFACT.networks?.["3"]?.address;
 
   if (!rawAddress) {
-    throw new Error("Nile deployment missing from artifact");
+    const report = JSON.parse(
+      fs.readFileSync(path.join(__dirname, "report.json"), "utf8")
+    );
+
+    if (report.network !== "Nile testnet" || !report.contract) {
+      throw new Error("Valid Nile deployment report not found");
+    }
+
+    rawAddress = report.contract;
+    console.log("Using existing Nile deployment report.");
   }
 
-  const CONTRACT = TronWeb.address.fromHex(rawAddress);
+  const CONTRACT = TronWeb.isAddress(rawAddress)
+    ? rawAddress
+    : TronWeb.address.fromHex(rawAddress);
+
+  if (!TronWeb.isAddress(CONTRACT)) {
+    throw new Error("Invalid Nile contract address");
+  }
+
+  console.log("Contract:", CONTRACT);
 
   const wallet = require("./.test-wallet.json");
 

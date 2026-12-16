@@ -1,0 +1,1939 @@
+{
+  "add": [
+    {
+      "name": "pend",
+      "version": "1.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/pend"
+    },
+    {
+      "name": "has-property-descriptors",
+      "version": "1.0.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/has-property-descriptors"
+    },
+    {
+      "name": "define-data-property",
+      "version": "1.1.4",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/define-data-property"
+    },
+    {
+      "name": "is-callable",
+      "version": "1.2.7",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/is-callable"
+    },
+    {
+      "name": "set-function-length",
+      "version": "1.2.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/set-function-length"
+    },
+    {
+      "name": "possible-typed-array-names",
+      "version": "1.1.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/possible-typed-array-names"
+    },
+    {
+      "name": "for-each",
+      "version": "0.3.5",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/for-each"
+    },
+    {
+      "name": "call-bind",
+      "version": "1.0.9",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/call-bind"
+    },
+    {
+      "name": "available-typed-arrays",
+      "version": "1.0.7",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/available-typed-arrays"
+    },
+    {
+      "name": "webidl-conversions",
+      "version": "3.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/webidl-conversions"
+    },
+    {
+      "name": "tr46",
+      "version": "0.0.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/tr46"
+    },
+    {
+      "name": "is-regex",
+      "version": "1.2.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/is-regex"
+    },
+    {
+      "name": "safe-regex-test",
+      "version": "1.1.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/safe-regex-test"
+    },
+    {
+      "name": "generator-function",
+      "version": "2.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/generator-function"
+    },
+    {
+      "name": "call-bound",
+      "version": "1.0.4",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/call-bound"
+    },
+    {
+      "name": "which-typed-array",
+      "version": "1.1.24",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/which-typed-array"
+    },
+    {
+      "name": "is-typed-array",
+      "version": "1.1.15",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/is-typed-array"
+    },
+    {
+      "name": "is-generator-function",
+      "version": "1.1.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/is-generator-function"
+    },
+    {
+      "name": "is-arguments",
+      "version": "1.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/is-arguments"
+    },
+    {
+      "name": "zod",
+      "version": "3.25.76",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/zod"
+    },
+    {
+      "name": "util",
+      "version": "0.12.5",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/util"
+    },
+    {
+      "name": "isomorphic-ws",
+      "version": "5.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/isomorphic-ws"
+    },
+    {
+      "name": "@types/ws",
+      "version": "8.5.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@types/ws"
+    },
+    {
+      "name": "whatwg-url",
+      "version": "5.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/whatwg-url"
+    },
+    {
+      "name": "node-fetch",
+      "version": "2.7.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/node-fetch"
+    },
+    {
+      "name": "cross-fetch",
+      "version": "4.1.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/cross-fetch"
+    },
+    {
+      "name": "crc-32",
+      "version": "1.2.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/crc-32"
+    },
+    {
+      "name": "@ethereumjs/rlp",
+      "version": "4.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@ethereumjs/rlp"
+    },
+    {
+      "name": "typescript",
+      "version": "7.0.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/typescript"
+    },
+    {
+      "name": "abitype",
+      "version": "0.7.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/abitype"
+    },
+    {
+      "name": "setimmediate",
+      "version": "1.0.5",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/setimmediate"
+    },
+    {
+      "name": "web3-providers-ipc",
+      "version": "4.0.7",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-providers-ipc"
+    },
+    {
+      "name": "web3-validator",
+      "version": "2.0.6",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-validator"
+    },
+    {
+      "name": "web3-utils",
+      "version": "4.3.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-utils"
+    },
+    {
+      "name": "web3-types",
+      "version": "1.10.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-types"
+    },
+    {
+      "name": "web3-rpc-providers",
+      "version": "1.0.0-rc.4",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-rpc-providers"
+    },
+    {
+      "name": "web3-rpc-methods",
+      "version": "1.3.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-rpc-methods"
+    },
+    {
+      "name": "web3-providers-ws",
+      "version": "4.0.8",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-providers-ws"
+    },
+    {
+      "name": "web3-providers-http",
+      "version": "4.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-providers-http"
+    },
+    {
+      "name": "web3-net",
+      "version": "4.1.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-net"
+    },
+    {
+      "name": "web3-eth-personal",
+      "version": "4.1.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-eth-personal"
+    },
+    {
+      "name": "web3-eth-iban",
+      "version": "4.0.7",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-eth-iban"
+    },
+    {
+      "name": "web3-eth-ens",
+      "version": "4.4.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-eth-ens"
+    },
+    {
+      "name": "web3-eth-contract",
+      "version": "4.7.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-eth-contract"
+    },
+    {
+      "name": "@ethereumjs/rlp",
+      "version": "5.0.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-eth-contract/node_modules/@ethereumjs/rlp"
+    },
+    {
+      "name": "web3-eth-accounts",
+      "version": "4.3.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-eth-accounts"
+    },
+    {
+      "name": "web3-eth-abi",
+      "version": "4.4.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-eth-abi"
+    },
+    {
+      "name": "web3-eth",
+      "version": "4.11.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-eth"
+    },
+    {
+      "name": "web3-errors",
+      "version": "1.3.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-errors"
+    },
+    {
+      "name": "web3-core",
+      "version": "4.7.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3-core"
+    },
+    {
+      "name": "is-number",
+      "version": "7.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/is-number"
+    },
+    {
+      "name": "os-tmpdir",
+      "version": "1.0.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/os-tmpdir"
+    },
+    {
+      "name": "memorystream",
+      "version": "0.3.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/memorystream"
+    },
+    {
+      "name": "js-sha3",
+      "version": "0.8.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/js-sha3"
+    },
+    {
+      "name": "commander",
+      "version": "8.3.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/commander"
+    },
+    {
+      "name": "command-exists",
+      "version": "1.2.10",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/command-exists"
+    },
+    {
+      "name": "toidentifier",
+      "version": "1.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/toidentifier"
+    },
+    {
+      "name": "setprototypeof",
+      "version": "1.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/setprototypeof"
+    },
+    {
+      "name": "range-parser",
+      "version": "1.2.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/range-parser"
+    },
+    {
+      "name": "mime",
+      "version": "1.6.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mime"
+    },
+    {
+      "name": "http-errors",
+      "version": "2.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/http-errors"
+    },
+    {
+      "name": "fresh",
+      "version": "0.5.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/fresh"
+    },
+    {
+      "name": "etag",
+      "version": "1.8.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/etag"
+    },
+    {
+      "name": "destroy",
+      "version": "1.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/destroy"
+    },
+    {
+      "name": "depd",
+      "version": "2.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/depd"
+    },
+    {
+      "name": "send",
+      "version": "0.19.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/send"
+    },
+    {
+      "name": "debug",
+      "version": "2.6.9",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/send/node_modules/debug"
+    },
+    {
+      "name": "ms",
+      "version": "2.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/send/node_modules/debug/node_modules/ms"
+    },
+    {
+      "name": "pinkie",
+      "version": "2.0.4",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/pinkie"
+    },
+    {
+      "name": "ee-first",
+      "version": "1.1.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/ee-first"
+    },
+    {
+      "name": "nanoid",
+      "version": "3.3.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/nanoid"
+    },
+    {
+      "name": "path-is-inside",
+      "version": "1.0.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/path-is-inside"
+    },
+    {
+      "name": "is-extglob",
+      "version": "2.1.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/is-extglob"
+    },
+    {
+      "name": "binary-extensions",
+      "version": "2.3.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/binary-extensions"
+    },
+    {
+      "name": "wrappy",
+      "version": "1.0.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/wrappy"
+    },
+    {
+      "name": "array-uniq",
+      "version": "1.0.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/array-uniq"
+    },
+    {
+      "name": "arrify",
+      "version": "1.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/arrify"
+    },
+    {
+      "name": "array-union",
+      "version": "1.0.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/array-union"
+    },
+    {
+      "name": "path-is-absolute",
+      "version": "1.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/path-is-absolute"
+    },
+    {
+      "name": "once",
+      "version": "1.4.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/once"
+    },
+    {
+      "name": "inherits",
+      "version": "2.0.4",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/inherits"
+    },
+    {
+      "name": "inflight",
+      "version": "1.0.6",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/inflight"
+    },
+    {
+      "name": "fs.realpath",
+      "version": "1.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/fs.realpath"
+    },
+    {
+      "name": "unpipe",
+      "version": "1.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/unpipe"
+    },
+    {
+      "name": "statuses",
+      "version": "2.0.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/statuses"
+    },
+    {
+      "name": "parseurl",
+      "version": "1.3.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/parseurl"
+    },
+    {
+      "name": "on-finished",
+      "version": "2.4.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/on-finished"
+    },
+    {
+      "name": "escape-html",
+      "version": "1.0.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/escape-html"
+    },
+    {
+      "name": "encodeurl",
+      "version": "2.0.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/encodeurl"
+    },
+    {
+      "name": "to-regex-range",
+      "version": "5.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/to-regex-range"
+    },
+    {
+      "name": "pinkie-promise",
+      "version": "2.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/pinkie-promise"
+    },
+    {
+      "name": "pify",
+      "version": "2.3.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/pify"
+    },
+    {
+      "name": "object-assign",
+      "version": "4.1.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/object-assign"
+    },
+    {
+      "name": "is-path-in-cwd",
+      "version": "1.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/is-path-in-cwd"
+    },
+    {
+      "name": "is-path-cwd",
+      "version": "1.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/is-path-cwd"
+    },
+    {
+      "name": "globby",
+      "version": "5.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/globby"
+    },
+    {
+      "name": "rimraf",
+      "version": "2.4.5",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/rimraf"
+    },
+    {
+      "name": "glob",
+      "version": "6.0.4",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/rimraf/node_modules/glob"
+    },
+    {
+      "name": "fill-range",
+      "version": "7.1.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/fill-range"
+    },
+    {
+      "name": "picomatch",
+      "version": "2.3.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/picomatch"
+    },
+    {
+      "name": "normalize-path",
+      "version": "3.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/normalize-path"
+    },
+    {
+      "name": "is-glob",
+      "version": "4.0.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/is-glob"
+    },
+    {
+      "name": "is-binary-path",
+      "version": "2.1.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/is-binary-path"
+    },
+    {
+      "name": "glob-parent",
+      "version": "5.1.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/glob-parent"
+    },
+    {
+      "name": "braces",
+      "version": "3.0.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/braces"
+    },
+    {
+      "name": "anymatch",
+      "version": "3.1.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/anymatch"
+    },
+    {
+      "name": "antlr4ts",
+      "version": "0.5.0-alpha.4",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/antlr4ts"
+    },
+    {
+      "name": "yauzl",
+      "version": "3.4.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/yauzl"
+    },
+    {
+      "name": "web3",
+      "version": "4.16.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/web3"
+    },
+    {
+      "name": "vcsurl",
+      "version": "0.1.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/vcsurl"
+    },
+    {
+      "name": "tsort",
+      "version": "0.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/tsort"
+    },
+    {
+      "name": "truffle-blockchain-utils",
+      "version": "0.0.5",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/truffle-blockchain-utils"
+    },
+    {
+      "name": "tmp",
+      "version": "0.0.33",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/tmp"
+    },
+    {
+      "name": "temp",
+      "version": "0.8.4",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/temp"
+    },
+    {
+      "name": "rimraf",
+      "version": "2.6.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/temp/node_modules/rimraf"
+    },
+    {
+      "name": "spawn-args",
+      "version": "0.1.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/spawn-args"
+    },
+    {
+      "name": "solc",
+      "version": "0.8.39",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/solc"
+    },
+    {
+      "name": "tmp",
+      "version": "0.2.6",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/solc/node_modules/tmp"
+    },
+    {
+      "name": "semver",
+      "version": "5.7.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/solc/node_modules/semver"
+    },
+    {
+      "name": "serve-static",
+      "version": "1.16.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/serve-static"
+    },
+    {
+      "name": "original-require",
+      "version": "1.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/original-require"
+    },
+    {
+      "name": "finalhandler",
+      "version": "1.3.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/finalhandler"
+    },
+    {
+      "name": "ms",
+      "version": "2.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/finalhandler/node_modules/ms"
+    },
+    {
+      "name": "debug",
+      "version": "2.6.9",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/finalhandler/node_modules/debug"
+    },
+    {
+      "name": "del",
+      "version": "2.2.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/del"
+    },
+    {
+      "name": "cpr",
+      "version": "0.4.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/cpr"
+    },
+    {
+      "name": "graceful-fs",
+      "version": "4.1.15",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/cpr/node_modules/graceful-fs"
+    },
+    {
+      "name": "colors",
+      "version": "1.4.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/colors"
+    },
+    {
+      "name": "@truffle/expect",
+      "version": "0.1.7",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@truffle/expect"
+    },
+    {
+      "name": "@truffle/error",
+      "version": "0.2.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@truffle/error"
+    },
+    {
+      "name": "@truffle/contract-sources",
+      "version": "0.1.12",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@truffle/contract-sources"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@truffle/contract-sources/node_modules/debug"
+    },
+    {
+      "name": "color-name",
+      "version": "1.1.4",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/wrap-ansi/node_modules/color-name"
+    },
+    {
+      "name": "color-convert",
+      "version": "2.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/wrap-ansi/node_modules/color-convert"
+    },
+    {
+      "name": "bignumber.js",
+      "version": "7.2.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/tronbox/node_modules/bignumber.js"
+    },
+    {
+      "name": "minimatch",
+      "version": "5.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/minimatch"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "2.1.8",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/minimatch/node_modules/brace-expansion"
+    },
+    {
+      "name": "glob",
+      "version": "7.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/glob"
+    },
+    {
+      "name": "minimatch",
+      "version": "3.1.5",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/glob/node_modules/minimatch"
+    },
+    {
+      "name": "chokidar",
+      "version": "3.5.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/chokidar"
+    },
+    {
+      "name": "ansi-colors",
+      "version": "4.1.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/ansi-colors"
+    },
+    {
+      "name": "ms",
+      "version": "2.1.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/debug/node_modules/ms"
+    },
+    {
+      "name": "proxy-from-env",
+      "version": "1.1.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/axios/node_modules/proxy-from-env"
+    }
+  ],
+  "added": 143,
+  "audited": 311,
+  "change": [
+    {
+      "from": {
+        "name": "yargs-parser",
+        "version": "21.1.1",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/yargs-parser"
+      },
+      "to": {
+        "name": "yargs-parser",
+        "version": "20.2.4",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/yargs-parser"
+      }
+    },
+    {
+      "from": {
+        "name": "wrap-ansi",
+        "version": "8.1.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/wrap-ansi"
+      },
+      "to": {
+        "name": "wrap-ansi",
+        "version": "7.0.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/wrap-ansi"
+      }
+    },
+    {
+      "from": {
+        "name": "ansi-styles",
+        "version": "6.2.3",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/wrap-ansi/node_modules/ansi-styles"
+      },
+      "to": {
+        "name": "ansi-styles",
+        "version": "4.3.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/wrap-ansi/node_modules/ansi-styles"
+      }
+    },
+    {
+      "from": {
+        "name": "workerpool",
+        "version": "9.3.4",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/workerpool"
+      },
+      "to": {
+        "name": "workerpool",
+        "version": "6.2.1",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/workerpool"
+      }
+    },
+    {
+      "from": {
+        "name": "tronbox",
+        "version": "4.13.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/tronbox"
+      },
+      "to": {
+        "name": "tronbox",
+        "version": "4.4.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/tronbox"
+      }
+    },
+    {
+      "from": {
+        "name": "string-width",
+        "version": "5.1.2",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/string-width"
+      },
+      "to": {
+        "name": "string-width",
+        "version": "4.2.3",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/string-width"
+      }
+    },
+    {
+      "from": {
+        "name": "serialize-javascript",
+        "version": "6.0.2",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/serialize-javascript"
+      },
+      "to": {
+        "name": "serialize-javascript",
+        "version": "6.0.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/serialize-javascript"
+      }
+    },
+    {
+      "from": {
+        "name": "readdirp",
+        "version": "4.1.2",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/readdirp"
+      },
+      "to": {
+        "name": "readdirp",
+        "version": "3.6.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/readdirp"
+      }
+    },
+    {
+      "from": {
+        "name": "mocha",
+        "version": "11.7.4",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha"
+      },
+      "to": {
+        "name": "mocha",
+        "version": "10.2.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha"
+      }
+    },
+    {
+      "from": {
+        "name": "yargs",
+        "version": "17.7.3",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/yargs"
+      },
+      "to": {
+        "name": "yargs",
+        "version": "16.2.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/yargs"
+      }
+    },
+    {
+      "from": {
+        "name": "debug",
+        "version": "4.4.3",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/debug"
+      },
+      "to": {
+        "name": "debug",
+        "version": "4.3.4",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/debug"
+      }
+    },
+    {
+      "from": {
+        "name": "cliui",
+        "version": "8.0.1",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/cliui"
+      },
+      "to": {
+        "name": "cliui",
+        "version": "7.0.4",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/cliui"
+      }
+    },
+    {
+      "from": {
+        "name": "minimatch",
+        "version": "9.0.9",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/minimatch"
+      },
+      "to": {
+        "name": "minimatch",
+        "version": "3.1.5",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/minimatch"
+      }
+    },
+    {
+      "from": {
+        "name": "js-yaml",
+        "version": "4.3.3",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/js-yaml"
+      },
+      "to": {
+        "name": "js-yaml",
+        "version": "4.1.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/js-yaml"
+      }
+    },
+    {
+      "from": {
+        "name": "is-path-inside",
+        "version": "3.0.3",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/is-path-inside"
+      },
+      "to": {
+        "name": "is-path-inside",
+        "version": "1.0.1",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/is-path-inside"
+      }
+    },
+    {
+      "from": {
+        "name": "glob",
+        "version": "10.5.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/glob"
+      },
+      "to": {
+        "name": "glob",
+        "version": "7.2.3",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/glob"
+      }
+    },
+    {
+      "from": {
+        "name": "emoji-regex",
+        "version": "9.2.2",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/emoji-regex"
+      },
+      "to": {
+        "name": "emoji-regex",
+        "version": "8.0.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/emoji-regex"
+      }
+    },
+    {
+      "from": {
+        "name": "diff",
+        "version": "7.0.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/diff"
+      },
+      "to": {
+        "name": "diff",
+        "version": "5.0.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/diff"
+      }
+    },
+    {
+      "from": {
+        "name": "chokidar",
+        "version": "4.0.3",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/chokidar"
+      },
+      "to": {
+        "name": "chokidar",
+        "version": "3.6.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/chokidar"
+      }
+    },
+    {
+      "from": {
+        "name": "brace-expansion",
+        "version": "2.1.8",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/brace-expansion"
+      },
+      "to": {
+        "name": "brace-expansion",
+        "version": "1.1.22",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/brace-expansion"
+      }
+    },
+    {
+      "from": {
+        "name": "axios",
+        "version": "1.21.1",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/axios"
+      },
+      "to": {
+        "name": "axios",
+        "version": "1.12.0",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/axios"
+      }
+    },
+    {
+      "from": {
+        "name": "@solidity-parser/parser",
+        "version": "0.20.2",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@solidity-parser/parser"
+      },
+      "to": {
+        "name": "@solidity-parser/parser",
+        "version": "0.16.2",
+        "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@solidity-parser/parser"
+      }
+    }
+  ],
+  "changed": 22,
+  "funding": 58,
+  "remove": [
+    {
+      "name": "string-width",
+      "version": "4.2.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/yargs/node_modules/string-width"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "8.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/yargs/node_modules/emoji-regex"
+    },
+    {
+      "name": "wrap-ansi-cjs",
+      "version": "7.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/wrap-ansi-cjs"
+    },
+    {
+      "name": "string-width",
+      "version": "4.2.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/wrap-ansi-cjs/node_modules/string-width"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "8.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/wrap-ansi-cjs/node_modules/emoji-regex"
+    },
+    {
+      "name": "color-name",
+      "version": "1.1.4",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/wrap-ansi-cjs/node_modules/color-name"
+    },
+    {
+      "name": "color-convert",
+      "version": "2.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/wrap-ansi-cjs/node_modules/color-convert"
+    },
+    {
+      "name": "ansi-styles",
+      "version": "4.3.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/wrap-ansi-cjs/node_modules/ansi-styles"
+    },
+    {
+      "name": "strip-ansi",
+      "version": "7.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/wrap-ansi/node_modules/strip-ansi"
+    },
+    {
+      "name": "ansi-regex",
+      "version": "6.6.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/wrap-ansi/node_modules/ansi-regex"
+    },
+    {
+      "name": "which",
+      "version": "2.0.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/which"
+    },
+    {
+      "name": "strip-ansi-cjs",
+      "version": "6.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/strip-ansi-cjs"
+    },
+    {
+      "name": "string-width-cjs",
+      "version": "4.2.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/string-width-cjs"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "8.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/string-width-cjs/node_modules/emoji-regex"
+    },
+    {
+      "name": "strip-ansi",
+      "version": "7.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/string-width/node_modules/strip-ansi"
+    },
+    {
+      "name": "ansi-regex",
+      "version": "6.6.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/string-width/node_modules/ansi-regex"
+    },
+    {
+      "name": "signal-exit",
+      "version": "4.1.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/signal-exit"
+    },
+    {
+      "name": "shebang-regex",
+      "version": "3.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/shebang-regex"
+    },
+    {
+      "name": "shebang-command",
+      "version": "2.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/shebang-command"
+    },
+    {
+      "name": "picocolors",
+      "version": "1.1.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/picocolors"
+    },
+    {
+      "name": "path-scurry",
+      "version": "1.11.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/path-scurry"
+    },
+    {
+      "name": "path-key",
+      "version": "3.1.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/path-key"
+    },
+    {
+      "name": "package-json-from-dist",
+      "version": "1.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/package-json-from-dist"
+    },
+    {
+      "name": "minimatch",
+      "version": "3.1.5",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/node-dir/node_modules/minimatch"
+    },
+    {
+      "name": "brace-expansion",
+      "version": "1.1.22",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/node-dir/node_modules/brace-expansion"
+    },
+    {
+      "name": "wrap-ansi",
+      "version": "7.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/wrap-ansi"
+    },
+    {
+      "name": "string-width",
+      "version": "4.2.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/string-width"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "8.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/emoji-regex"
+    },
+    {
+      "name": "color-name",
+      "version": "1.1.4",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/color-name"
+    },
+    {
+      "name": "color-convert",
+      "version": "2.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/color-convert"
+    },
+    {
+      "name": "ansi-styles",
+      "version": "4.3.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/mocha/node_modules/ansi-styles"
+    },
+    {
+      "name": "minipass",
+      "version": "7.1.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/minipass"
+    },
+    {
+      "name": "lru-cache",
+      "version": "10.4.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/lru-cache"
+    },
+    {
+      "name": "jackspeak",
+      "version": "3.4.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/jackspeak"
+    },
+    {
+      "name": "isexe",
+      "version": "2.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/isexe"
+    },
+    {
+      "name": "foreground-child",
+      "version": "3.3.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/foreground-child"
+    },
+    {
+      "name": "eastasianwidth",
+      "version": "0.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/eastasianwidth"
+    },
+    {
+      "name": "cross-spawn",
+      "version": "7.1.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/cross-spawn"
+    },
+    {
+      "name": "string-width",
+      "version": "4.2.3",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/cliui/node_modules/string-width"
+    },
+    {
+      "name": "emoji-regex",
+      "version": "8.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/cliui/node_modules/emoji-regex"
+    },
+    {
+      "name": "bs58",
+      "version": "6.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/bs58"
+    },
+    {
+      "name": "base-x",
+      "version": "5.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/base-x"
+    },
+    {
+      "name": "@tvmjs/vm",
+      "version": "1.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/vm"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/vm/node_modules/debug"
+    },
+    {
+      "name": "@tvmjs/util",
+      "version": "1.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/util"
+    },
+    {
+      "name": "@tvmjs/tx",
+      "version": "1.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/tx"
+    },
+    {
+      "name": "@tvmjs/tvm",
+      "version": "1.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/tvm"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/tvm/node_modules/debug"
+    },
+    {
+      "name": "@tvmjs/statemanager",
+      "version": "1.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/statemanager"
+    },
+    {
+      "name": "lru-cache",
+      "version": "11.0.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/statemanager/node_modules/lru-cache"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/statemanager/node_modules/debug"
+    },
+    {
+      "name": "@tvmjs/rlp",
+      "version": "1.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/rlp"
+    },
+    {
+      "name": "@tvmjs/mpt",
+      "version": "1.0.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/mpt"
+    },
+    {
+      "name": "lru-cache",
+      "version": "11.0.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/mpt/node_modules/lru-cache"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/mpt/node_modules/debug"
+    },
+    {
+      "name": "@tvmjs/common",
+      "version": "1.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/common"
+    },
+    {
+      "name": "@tvmjs/client",
+      "version": "1.0.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/client"
+    },
+    {
+      "name": "tronweb",
+      "version": "6.5.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/client/node_modules/tronweb"
+    },
+    {
+      "name": "axios",
+      "version": "1.18.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/client/node_modules/axios"
+    },
+    {
+      "name": "@tvmjs/block",
+      "version": "1.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/block"
+    },
+    {
+      "name": "@tvmjs/binarytree",
+      "version": "1.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/binarytree"
+    },
+    {
+      "name": "lru-cache",
+      "version": "11.0.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/binarytree/node_modules/lru-cache"
+    },
+    {
+      "name": "debug",
+      "version": "4.4.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@tvmjs/binarytree/node_modules/debug"
+    },
+    {
+      "name": "@pkgjs/parseargs",
+      "version": "0.11.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@pkgjs/parseargs"
+    },
+    {
+      "name": "@noble/hashes",
+      "version": "2.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@noble/hashes"
+    },
+    {
+      "name": "@noble/curves",
+      "version": "2.0.1",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@noble/curves"
+    },
+    {
+      "name": "@js-sdsl/ordered-map",
+      "version": "4.4.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@js-sdsl/ordered-map"
+    },
+    {
+      "name": "@isaacs/cliui",
+      "version": "8.0.2",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@isaacs/cliui"
+    },
+    {
+      "name": "strip-ansi",
+      "version": "7.2.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@isaacs/cliui/node_modules/strip-ansi"
+    },
+    {
+      "name": "ansi-regex",
+      "version": "6.6.0",
+      "path": "/data/data/com.termux/files/home/flashcoins-trc20-recovered/node_modules/@isaacs/cliui/node_modules/ansi-regex"
+    }
+  ],
+  "removed": 70,
+  "audit": {
+    "auditReportVersion": 2,
+    "vulnerabilities": {
+      "@tvmjs/client": {
+        "name": "@tvmjs/client",
+        "severity": "high",
+        "isDirect": false,
+        "via": [
+          "tronweb"
+        ],
+        "effects": [
+          "tronbox"
+        ],
+        "range": "*",
+        "nodes": [
+          ""
+        ],
+        "fixAvailable": {
+          "name": "tronbox",
+          "version": "4.4.0",
+          "isSemVerMajor": true
+        }
+      },
+      "axios": {
+        "name": "axios",
+        "severity": "high",
+        "isDirect": false,
+        "via": [
+          {
+            "source": 1240600,
+            "name": "axios",
+            "dependency": "axios",
+            "title": "Axios: Prototype pollution gadget in fetch adapter can alter outbound requests",
+            "url": "https://github.com/advisories/GHSA-vh66-26gq-q6x8",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-1321"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=1.7.0 <1.20.0"
+          },
+          {
+            "source": 1240601,
+            "name": "axios",
+            "dependency": "axios",
+            "title": "Axios: Prototype-Pollution Gadget in the Default Instance Allows Inherited Object.prototype.method to Override HTTP Method",
+            "url": "https://github.com/advisories/GHSA-9fr6-4gfg-395g",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-1321"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=1.0.0 <1.20.0"
+          },
+          {
+            "source": 1240603,
+            "name": "axios",
+            "dependency": "axios",
+            "title": "Axios: ReDoS in fromDataURI data: URL parser freezes the Node event loop (DoS)",
+            "url": "https://github.com/advisories/GHSA-c29m-xwm3-cm6r",
+            "severity": "high",
+            "cwe": [
+              "CWE-1333"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=1.16.1 <1.20.0"
+          },
+          {
+            "source": 1240604,
+            "name": "axios",
+            "dependency": "axios",
+            "title": "Axios: ReDoS (O(N²)) in shouldBypassProxy host normalization, reachable via untrusted redirect Location",
+            "url": "https://github.com/advisories/GHSA-mghh-pgcx-3jjj",
+            "severity": "high",
+            "cwe": [
+              "CWE-400",
+              "CWE-1333"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=1.15.0 <1.20.0"
+          },
+          {
+            "source": 1240605,
+            "name": "axios",
+            "dependency": "axios",
+            "title": "Axios: Prototype Pollution Gadget in axios toFormData Options",
+            "url": "https://github.com/advisories/GHSA-x97p-jq2g-jp4f",
+            "severity": "high",
+            "cwe": [
+              "CWE-1321"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=1.15.1 <1.20.0"
+          },
+          {
+            "source": 1240607,
+            "name": "axios",
+            "dependency": "axios",
+            "title": "Axios: HTTP/2 adapter bypasses configured DNS lookup and proxy controls",
+            "url": "https://github.com/advisories/GHSA-3pq3-5fj3-cg6v",
+            "severity": "high",
+            "cwe": [
+              "CWE-918"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=1.13.0 <1.20.0"
+          },
+          {
+            "source": 1240608,
+            "name": "axios",
+            "dependency": "axios",
+            "title": "Axios: Denial of Service via Unhandled 'error' Event in HTTP/2 ClientHttp2Session Initialization",
+            "url": "https://github.com/advisories/GHSA-542g-h47m-68v8",
+            "severity": "high",
+            "cwe": [
+              "CWE-400"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=1.13.0 <1.20.0"
+          },
+          {
+            "source": 1240626,
+            "name": "axios",
+            "dependency": "axios",
+            "title": "Axios: Header Injection via Inherited headers After Minimal Interceptor",
+            "url": "https://github.com/advisories/GHSA-j8rh-479h-cp32",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-74",
+              "CWE-1321"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=1.0.0 <1.20.0"
+          },
+          {
+            "source": 1240627,
+            "name": "axios",
+            "dependency": "axios",
+            "title": "Axios: Fetch Adapter Header Injection via Inherited FormData getHeaders",
+            "url": "https://github.com/advisories/GHSA-4hqw-qxg8-jxx2",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-74",
+              "CWE-693",
+              "CWE-1321"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=1.12.0 <1.20.0"
+          },
+          {
+            "source": 1240628,
+            "name": "axios",
+            "dependency": "axios",
+            "title": "Axios: Node HTTP adapter prototype-pollution gadget allows request socket hijack via inherited createConnection",
+            "url": "https://github.com/advisories/GHSA-m8m8-qj5v-23w3",
+            "severity": "high",
+            "cwe": [
+              "CWE-441",
+              "CWE-1321"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=1.15.2 <1.20.0"
+          },
+          {
+            "source": 1240629,
+            "name": "axios",
+            "dependency": "axios",
+            "title": "Axios: CIDR-form NO_PROXY entries are ignored, causing proxy exclusion bypass for internal IP ranges",
+            "url": "https://github.com/advisories/GHSA-44g4-m2mj-wpvx",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-693"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=1.15.0 <1.20.0"
+          },
+          {
+            "source": 1240634,
+            "name": "axios",
+            "dependency": "axios",
+            "title": "Axios: maxRedirects: 0 is not enforced by the fetch adapter, allowing redirect-based SSRF",
+            "url": "https://github.com/advisories/GHSA-r4gj-5m52-g5wh",
+            "severity": "high",
+            "cwe": [
+              "CWE-441",
+              "CWE-601"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=1.17.0 <1.20.0"
+          }
+        ],
+        "effects": [
+          "tronweb"
+        ],
+        "range": "1.0.0 - 1.19.0",
+        "nodes": [
+          ""
+        ],
+        "fixAvailable": {
+          "name": "tronbox",
+          "version": "4.4.0",
+          "isSemVerMajor": true
+        }
+      },
+      "diff": {
+        "name": "diff",
+        "severity": "low",
+        "isDirect": false,
+        "via": [
+          {
+            "source": 1112706,
+            "name": "diff",
+            "dependency": "diff",
+            "title": "jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch",
+            "url": "https://github.com/advisories/GHSA-73rr-hh4g-fpgx",
+            "severity": "low",
+            "cwe": [
+              "CWE-400",
+              "CWE-1333"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=6.0.0 <8.0.3"
+          }
+        ],
+        "effects": [
+          "mocha"
+        ],
+        "range": "6.0.0 - 8.0.2",
+        "nodes": [
+          ""
+        ],
+        "fixAvailable": {
+          "name": "tronbox",
+          "version": "4.4.0",
+          "isSemVerMajor": true
+        }
+      },
+      "ethers": {
+        "name": "ethers",
+        "severity": "high",
+        "isDirect": false,
+        "via": [
+          "ws"
+        ],
+        "effects": [
+          "tronbox",
+          "tronweb"
+        ],
+        "range": ">=6.0.0-beta.1",
+        "nodes": [
+          "node_modules/ethers"
+        ],
+        "fixAvailable": {
+          "name": "tronbox",
+          "version": "4.4.0",
+          "isSemVerMajor": true
+        }
+      },
+      "glob": {
+        "name": "glob",
+        "severity": "moderate",
+        "isDirect": true,
+        "via": [
+          {
+            "source": 1250742,
+            "name": "glob",
+            "dependency": "glob",
+            "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+            "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-400"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=9.0.0 <13.0.7"
+          },
+          {
+            "source": 1251594,
+            "name": "glob",
+            "dependency": "glob",
+            "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+            "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-20",
+              "CWE-693"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": "<=14.0.5"
+          },
+          "minimatch"
+        ],
+        "effects": [
+          "mocha"
+        ],
+        "range": "<=14.0.5",
+        "nodes": [
+          "",
+          "node_modules/glob",
+          "node_modules/glob",
+          "node_modules/glob"
+        ],
+        "fixAvailable": {
+          "name": "tronbox",
+          "version": "4.4.0",
+          "isSemVerMajor": true
+        }
+      },
+      "minimatch": {
+        "name": "minimatch",
+        "severity": "moderate",
+        "isDirect": false,
+        "via": [
+          {
+            "source": 1244623,
+            "name": "minimatch",
+            "dependency": "minimatch",
+            "title": "minimatch has potential denial of service via globparts amplification",
+            "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-405"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=7.0.0 <11.0.1"
+          },
+          {
+            "source": 1251034,
+            "name": "minimatch",
+            "dependency": "minimatch",
+            "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+            "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-116"
+            ],
+            "cvss": {
+              "score": 5.4,
+              "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+            },
+            "range": ">=7.4.0 <=11.0.7"
+          }
+        ],
+        "effects": [
+          "glob",
+          "mocha"
+        ],
+        "range": "7.0.0 - 11.0.7",
+        "nodes": [
+          ""
+        ],
+        "fixAvailable": {
+          "name": "tronbox",
+          "version": "4.4.0",
+          "isSemVerMajor": true
+        }
+      },
+      "mocha": {
+        "name": "mocha",
+        "severity": "moderate",
+        "isDirect": false,
+        "via": [
+          "diff",
+          "glob",
+          "minimatch",
+          "serialize-javascript"
+        ],
+        "effects": [
+          "tronbox"
+        ],
+        "range": ">=8.2.0",
+        "nodes": [
+          ""
+        ],
+        "fixAvailable": {
+          "name": "tronbox",
+          "version": "4.4.0",
+          "isSemVerMajor": true
+        }
+      },
+      "serialize-javascript": {
+        "name": "serialize-javascript",
+        "severity": "high",
+        "isDirect": false,
+        "via": [
+          {
+            "source": 1113686,
+            "name": "serialize-javascript",
+            "dependency": "serialize-javascript",
+            "title": "Serialize JavaScript is Vulnerable to RCE via RegExp.flags and Date.prototype.toISOString()",
+            "url": "https://github.com/advisories/GHSA-5c6j-r48x-rmvq",
+            "severity": "high",
+            "cwe": [
+              "CWE-96"
+            ],
+            "cvss": {
+              "score": 8.1,
+              "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+            },
+            "range": "<=7.0.2"
+          },
+          {
+            "source": 1119440,
+            "name": "serialize-javascript",
+            "dependency": "serialize-javascript",
+            "title": "Serialize JavaScript has CPU Exhaustion Denial of Service via crafted array-like objects",
+            "url": "https://github.com/advisories/GHSA-qj8w-gfj5-8c6v",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-400",
+              "CWE-834"
+            ],
+            "cvss": {
+              "score": 5.9,
+              "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            },
+            "range": ">=5.0.0 <7.0.5"
+          },
+          {
+            "source": 1243082,
+            "name": "serialize-javascript",
+            "dependency": "serialize-javascript",
+            "title": "Serialize JavaScript: Cross-site scripting (XSS) via unescaped </script at the end of a serialized function body",
+            "url": "https://github.com/advisories/GHSA-m5mm-p8h7-m29v",
+            "severity": "low",
+            "cwe": [
+              "CWE-79"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": "<7.1.3"
+          }
+        ],
+        "effects": [
+          "mocha"
+        ],
+        "range": "<=7.1.2",
+        "nodes": [
+          ""
+        ],
+        "fixAvailable": {
+          "name": "tronbox",
+          "version": "4.4.0",
+          "isSemVerMajor": true
+        }
+      },
+      "tronbox": {
+        "name": "tronbox",
+        "severity": "high",
+        "isDirect": true,
+        "via": [
+          "@tvmjs/client",
+          "ethers",
+          "mocha",
+          "tronweb"
+        ],
+        "effects": [],
+        "range": ">=3.4.1",
+        "nodes": [
+          "",
+          "node_modules/tronbox"
+        ],
+        "fixAvailable": {
+          "name": "tronbox",
+          "version": "4.4.0",
+          "isSemVerMajor": true
+        }
+      },
+      "tronweb": {
+        "name": "tronweb",
+        "severity": "high",
+        "isDirect": false,
+        "via": [
+          "axios",
+          "ethers"
+        ],
+        "effects": [
+          "@tvmjs/client",
+          "tronbox"
+        ],
+        "range": ">=5.3.0",
+        "nodes": [
+          "",
+          "node_modules/tronweb"
+        ],
+        "fixAvailable": {
+          "name": "tronbox",
+          "version": "4.4.0",
+          "isSemVerMajor": true
+        }
+      },
+      "ws": {
+        "name": "ws",
+        "severity": "high",
+        "isDirect": false,
+        "via": [
+          {
+            "source": 1251030,
+            "name": "ws",
+            "dependency": "ws",
+            "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+            "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+            "severity": "high",
+            "cwe": [
+              "CWE-400",
+              "CWE-770"
+            ],
+            "cvss": {
+              "score": 7.5,
+              "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            },
+            "range": ">=8.0.0 <8.23.0"
+          }
+        ],
+        "effects": [
+          "ethers"
+        ],
+        "range": "8.0.0 - 8.22.2",
+        "nodes": [
+          "node_modules/ws"
+        ],
+        "fixAvailable": {
+          "name": "tronbox",
+          "version": "4.4.0",
+          "isSemVerMajor": true
+        }
+      }
+    },
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 1,
+        "moderate": 3,
+        "high": 7,
+        "critical": 0,
+        "total": 11
+      },
+      "dependencies": {
+        "prod": 2,
+        "dev": 309,
+        "optional": 1,
+        "peer": 1,
+        "peerOptional": 0,
+        "total": 310
+      }
+    }
+  }
+}

@@ -1,11 +1,11 @@
 {
   "network": "Nile testnet",
-  "timestamp": "2026-12-13T12:24:04.567Z",
+  "timestamp": "2026-12-16T23:32:17.701Z",
   "checks": [
     {
       "name": "Contract address",
       "passed": true,
-      "detail": "TKLYb1gqw1V5K6u97Rt5vKkyLAk5WS5eYt"
+      "detail": "41c3e61b2d350b376fc217ede7460aadd1f7b23aff"
     },
     {
       "name": "Deployer address",
@@ -35,17 +35,17 @@
     {
       "name": "Total supply readable",
       "passed": true,
-      "detail": "900000000000.000000"
+      "detail": "900000000405.000000"
     },
     {
       "name": "Deployer balance readable",
       "passed": true,
-      "detail": "899999999900.000000"
+      "detail": "900000000016.000000"
     },
     {
       "name": "Test wallet balance readable",
       "passed": true,
-      "detail": "100.000000"
+      "detail": "389.000000"
     },
     {
       "name": "Allowance cleared",
@@ -58,7 +58,7 @@
       "detail": "SUCCESS"
     }
   ],
-  "contract": "TKLYb1gqw1V5K6u97Rt5vKkyLAk5WS5eYt",
+  "contract": "41c3e61b2d350b376fc217ede7460aadd1f7b23aff",
   "deployer": "TLisYquspuwjqoyKre9DbwH1yz8fMSz8Ki",
   "testWallet": "TEKvxbNiXS6dEerjjBxr2E66zbe3UhrRuG",
   "token": {
@@ -67,14 +67,14 @@
     "decimals": 6
   },
   "balances": {
-    "totalSupply": "900000000000.000000",
-    "deployer": "899999999900.000000",
-    "testWallet": "100.000000",
+    "totalSupply": "900000000405.000000",
+    "deployer": "900000000016.000000",
+    "testWallet": "389.000000",
     "allowance": "0.000000"
   },
   "trxBalances": {
-    "deployer": "368.041100",
-    "testWallet": "16.688700"
+    "deployer": "663.750000",
+    "testWallet": "996.609300"
   },
   "overall": "PASS"
 }
