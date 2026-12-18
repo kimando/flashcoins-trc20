@@ -67,38 +67,74 @@ async function main() {
   }
 
   async function confirm(txid) {
-    for (let i = 0; i < 40; i++) {
-      await new Promise(resolve => setTimeout(resolve, 3000));
+  for (let i = 0; i < 40; i++) {
+    await new Promise(resolve =>
+      setTimeout(resolve, 3000)
+    );
 
-      const info = await ownerWeb.trx.getTransactionInfo(txid);
+    const info =
+      await ownerWeb.trx.getTransactionInfo(txid);
 
-      if (info && info.id && info.receipt) {
-        return info.receipt.result === "SUCCESS";
+    if (info && info.id && info.receipt) {
+      const receiptResult = info.receipt.result;
+
+      if (
+        receiptResult === "SUCCESS" ||
+        info.result === "SUCCESS"
+      ) {
+        return "SUCCESS";
+      }
+
+      if (
+        receiptResult === "REVERT" ||
+        info.result === "FAILED"
+      ) {
+        return "FAILED";
       }
     }
+  }
 
-    throw new Error("Transaction confirmation timeout: " + txid);
+  throw new Error("Transaction confirmation timeout: " + txid);
   }
 
   async function rejected(label, action) {
-    try {
-      const txid = await action();
-      const info = await ownerWeb.trx.getTransactionInfo(txid);
+  try {
+    const txid = await action();
 
-      if (info && info.receipt &&
-          info.receipt.result === "FAILED") {
-        console.log("PASS:", label, "rejected");
-        return true;
-      }
+    if (!txid) {
+      throw new Error("Transaction returned no transaction ID");
+    }
 
-      console.error("FAIL:", label, "was accepted");
-      return false;
+    console.log("Checking transaction:", txid);
 
-    } catch (error) {
+    // Wait for confirmed transaction result.
+    const succeeded = await confirm(txid);
+
+    if (succeeded === "FAILED") {
       console.log("PASS:", label, "rejected");
       return true;
     }
+
+    if (succeeded === "SUCCESS") {
+      console.error("FAIL:", label, "was accepted");
+      return false;
+    }
+
+    console.error("ERROR:", label, "unknown transaction status");
+    return false;
+
+  } catch (error) {
+    console.error(
+      "ERROR:",
+      label,
+      "could not be verified:",
+      error.message
+    );
+
+    return false;
   }
+}
+
 
   let transferred = false;
 
@@ -164,7 +200,7 @@ async function main() {
       .transferOwnership(wallet.address)
       .send({ from: deployer });
 
-    if (!(await confirm(transferTx))) {
+    if ((await confirm(transferTx)) !== "SUCCESS") {
       throw new Error("Ownership transfer failed");
     }
 
@@ -186,7 +222,7 @@ async function main() {
       .mint(wallet.address, MINT_AMOUNT.toString())
       .send({ from: wallet.address });
 
-    if (!(await confirm(mintTx))) {
+    if ((await confirm(mintTx)) !== "SUCCESS") {
       throw new Error("New owner mint failed");
     }
 
@@ -228,7 +264,7 @@ async function main() {
         .transferOwnership(deployer)
         .send({ from: wallet.address });
 
-      if (!(await confirm(restoreTx))) {
+      if ((await confirm(restoreTx)) !== "SUCCESS") {
         throw new Error("Original owner restoration failed");
       }
     }
