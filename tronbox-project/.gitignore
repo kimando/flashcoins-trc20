@@ -7,3 +7,9 @@ audit-report.json
 dry-run.json
 .env
 .test-wallet.json
+
+# Local backups and temporary security evidence
+backup/
+*.backup
+*.backup-*
+test.backup-*/

@@ -14,6 +14,7 @@
     "tronbox": "^4.13.0"
   },
   "dependencies": {
-    "dotenv": "^18.0.10"
+    "dotenv": "^18.0.10",
+    "tronweb": "6.5.2"
   }
 }

@@ -6,7 +6,7 @@ async function main() {
   const wallet = require("./.test-wallet.json");
   const artifact = require("./build/contracts/TRC20.json");
 
-  const ADDRESS = "TTq2RXEezqmtkrMUQv5yG5Vnp8etFEW3Hs";
+  const ADDRESS = require("./contract-address");
   const AMOUNT = 10n * 10n ** 6n;
 
   if (!wallet.privateKey || !process.env.PRIVATE_KEY_NILE) {

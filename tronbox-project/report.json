@@ -1,22 +1,8 @@
 {
   "network": "Nile testnet",
-  "timestamp": "2026-12-16T23:32:17.701Z",
+  "timestamp": "2026-12-19T12:57:55.956Z",
+  "contract": "THsp4gW5yRZYpJcezVTQZ9eriXXfhjDr3L",
   "checks": [
-    {
-      "name": "Contract address",
-      "passed": true,
-      "detail": "41c3e61b2d350b376fc217ede7460aadd1f7b23aff"
-    },
-    {
-      "name": "Deployer address",
-      "passed": true,
-      "detail": "Nile wallet loaded dynamically"
-    },
-    {
-      "name": "Test wallet address",
-      "passed": true,
-      "detail": "TEKvxbNiXS6dEerjjBxr2E66zbe3UhrRuG"
-    },
     {
       "name": "Token name",
       "passed": true,
@@ -33,48 +19,160 @@
       "detail": "6"
     },
     {
-      "name": "Total supply readable",
+      "name": "Contract owner",
       "passed": true,
-      "detail": "900000000405.000000"
+      "detail": "TLisYquspuwjqoyKre9DbwH1yz8fMSz8Ki"
     },
     {
-      "name": "Deployer balance readable",
+      "name": "MAX_SUPPLY",
       "passed": true,
-      "detail": "900000000016.000000"
+      "detail": "1800000000000.000000"
     },
     {
-      "name": "Test wallet balance readable",
+      "name": "Initial supply",
       "passed": true,
-      "detail": "389.000000"
+      "detail": "900000000000.000000"
     },
     {
-      "name": "Allowance cleared",
+      "name": "Initial supply allocation",
+      "passed": true,
+      "detail": "Owner: 900000000000.000000; test wallet: 0.000000"
+    },
+    {
+      "name": "Owner can mint",
+      "passed": true,
+      "detail": "Minted 2 tokens; transaction ef0a47cf3e6b10947d21946368ecd5795e38a334da0ab6eeaa63fc59d90f72c5"
+    },
+    {
+      "name": "Minting beyond MAX_SUPPLY rejected",
+      "passed": true,
+      "detail": "Operation rejected"
+    },
+    {
+      "name": "Cap rejection leaves state unchanged",
+      "passed": true,
+      "detail": "Supply and recipient balance unchanged"
+    },
+    {
+      "name": "Non-owner mint rejected",
+      "passed": true,
+      "detail": "Operation rejected"
+    },
+    {
+      "name": "Unauthorized mint leaves state unchanged",
+      "passed": true,
+      "detail": "Supply and recipient balance unchanged"
+    },
+    {
+      "name": "Token transfer",
+      "passed": true,
+      "detail": "Transferred 5 tokens; transaction 4691b3b6d8b4514c8624e994bc0bd7d70b9510869e7f39b77a9a3dd5e8835d05"
+    },
+    {
+      "name": "Approval allowance",
+      "passed": true,
+      "detail": "2.000000"
+    },
+    {
+      "name": "transferFrom accounting",
+      "passed": true,
+      "detail": "Transferred 2 approved tokens; transaction 727cc56694185b0d8850848db7bf49b8fde6ec8e262f27798d6c3a0c4be5fb51"
+    },
+    {
+      "name": "Allowance consumed",
+      "passed": true,
+      "detail": "Remaining allowance: 0"
+    },
+    {
+      "name": "Holder burn",
+      "passed": true,
+      "detail": "Burned 1 token"
+    },
+    {
+      "name": "Approved burnFrom",
+      "passed": true,
+      "detail": "Burned 1 approved token; transaction 12a190763a5d463ac9457b3fe3d76e9df9df06d14459d7a0c78148289d4512dc"
+    },
+    {
+      "name": "burnFrom allowance consumed",
+      "passed": true,
+      "detail": "Remaining allowance: 0"
+    },
+    {
+      "name": "Final supply does not exceed MAX_SUPPLY",
+      "passed": true,
+      "detail": "900000000000.000000 / 1800000000000.000000"
+    },
+    {
+      "name": "Final total supply restored",
+      "passed": true,
+      "detail": "900000000000.000000"
+    },
+    {
+      "name": "Final owner balance restored",
+      "passed": true,
+      "detail": "900000000000.000000"
+    },
+    {
+      "name": "Final test wallet balance",
       "passed": true,
       "detail": "0.000000"
     },
     {
-      "name": "Second-wallet transfer receipt",
+      "name": "Ownership unchanged",
       "passed": true,
-      "detail": "SUCCESS"
+      "detail": "TLisYquspuwjqoyKre9DbwH1yz8fMSz8Ki"
+    },
+    {
+      "name": "Final supply accounting",
+      "passed": true,
+      "detail": "Account balances equal total supply"
     }
   ],
-  "contract": "41c3e61b2d350b376fc217ede7460aadd1f7b23aff",
+  "transactions": [
+    {
+      "txid": "ef0a47cf3e6b10947d21946368ecd5795e38a334da0ab6eeaa63fc59d90f72c5",
+      "status": "SUCCESS"
+    },
+    {
+      "txid": "4691b3b6d8b4514c8624e994bc0bd7d70b9510869e7f39b77a9a3dd5e8835d05",
+      "status": "SUCCESS"
+    },
+    {
+      "txid": "61db2f608c15cc8c96de762125f83ab7b71d2cf6ad405e80ccf49beec0dfae62",
+      "status": "SUCCESS"
+    },
+    {
+      "txid": "727cc56694185b0d8850848db7bf49b8fde6ec8e262f27798d6c3a0c4be5fb51",
+      "status": "SUCCESS"
+    },
+    {
+      "txid": "46d96035a8fd24c36a38f2e67ce48acaf02aba81c6ab6aca9604f4d0a8e76412",
+      "status": "SUCCESS"
+    },
+    {
+      "txid": "bb24e2688d8bbeb075f3f6a189ecfae47040cae087c4c0819545a0ffddf3ed28",
+      "status": "SUCCESS"
+    },
+    {
+      "txid": "12a190763a5d463ac9457b3fe3d76e9df9df06d14459d7a0c78148289d4512dc",
+      "status": "SUCCESS"
+    },
+    {
+      "txid": "daddb6329329717015fa49efe531909961088ea27835e3a70dee08aee338b6e1",
+      "status": "SUCCESS"
+    }
+  ],
   "deployer": "TLisYquspuwjqoyKre9DbwH1yz8fMSz8Ki",
   "testWallet": "TEKvxbNiXS6dEerjjBxr2E66zbe3UhrRuG",
   "token": {
     "name": "TRC-20",
     "symbol": "TRC-20",
-    "decimals": 6
+    "decimals": 6,
+    "initialSupply": "900000000000.000000",
+    "maxSupply": "1800000000000.000000",
+    "finalSupply": "900000000000.000000"
   },
-  "balances": {
-    "totalSupply": "900000000405.000000",
-    "deployer": "900000000016.000000",
-    "testWallet": "389.000000",
-    "allowance": "0.000000"
-  },
-  "trxBalances": {
-    "deployer": "663.750000",
-    "testWallet": "996.609300"
-  },
-  "overall": "PASS"
+  "overall": "PASS",
+  "completedAt": "2026-12-19T13:06:19.304Z"
 }

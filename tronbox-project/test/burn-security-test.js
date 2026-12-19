@@ -4,7 +4,7 @@ const fs = require("fs");
 const { TronWeb } = require("tronweb");
 
 async function main() {
-  const CONTRACT = "TTq2RXEezqmtkrMUQv5yG5Vnp8etFEW3Hs";
+  const CONTRACT = require("./contract-address");
   const AMOUNT = 1000000n; // 1 token
 
   const deployerKey = process.env.PRIVATE_KEY_NILE;

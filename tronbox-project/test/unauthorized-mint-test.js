@@ -10,7 +10,7 @@ async function main() {
 
   const artifact = require("./build/contracts/TRC20.json");
 
-  const ADDRESS = "TTq2RXEezqmtkrMUQv5yG5Vnp8etFEW3Hs";
+  const ADDRESS = require("./contract-address");
   const AMOUNT = "1000000";
 
   const tron = new TronWeb({

@@ -1,95 +1,76 @@
-# Sample TronBox Project
+FlashCoins TRC-20
 
-This is a bare-minimum TronBox project.
+Capped mintable TRC-20 token contract deployed and tested on the TRON Nile testnet.
 
-## Configuration
+Token configuration
 
-Your configuration file is called `tronbox-config.js` and is located at the root of your project directory.
+Property| Value
+Name| TRC-20
+Symbol| TRC-20
+Decimals| 6
+Initial supply| 900,000,000,000
+Maximum supply| 1,800,000,000,000
+Network| TRON Nile Testnet
 
-## Compiling
+Requirements
 
-To compile your contracts, use the following command:
+- Node.js
+- npm
+- TronBox
+- A Nile testnet wallet for authorized deployment operations
+- Nile testnet TRX for transaction fees
 
-```shell
-tronbox compile
-```
+Installation
 
-## Migration
+From the repository root:
 
-The project comes pre-configured with four separate networks:
+npm install
 
-- Mainnet (https://api.trongrid.io)
-- Shasta Testnet (https://api.shasta.trongrid.io)
-- Nile Testnet (https://nile.trongrid.io).
-- Localnet (http://127.0.0.1:9090)
+Environment configuration
 
-### Mainnet
+Create a local ".env" file in "tronbox-project/".
 
-To deploy your contracts to Mainnet, you can run the following:
+Set the Nile deployment key:
 
-```shell
-tronbox migrate --network mainnet
-```
+PRIVATE_KEY_NILE=YOUR_NILE_PRIVATE_KEY
 
-### Shasta Testnet
+Never commit ".env" or ".test-wallet.json".
 
-Obtain test coin at https://shasta.tronex.io/
+The regression test runner reads its test wallet locally from ".test-wallet.json". Never publish its private key.
 
-To deploy your contracts to Shasta Testnet, you can run the following:
+Compile
 
-```shell
-tronbox migrate --network shasta
-```
+From the repository root:
 
-### Nile Testnet
+cd tronbox-project
+npx tronbox compile
 
-Obtain test coin at https://nileex.io/join/getJoinPage
+Compilation regenerates the ignored build artifacts.
 
-To deploy your contracts to Nile Testnet, you can run the following:
+Deployment
 
-```shell
-tronbox migrate --network nile
-```
+The existing verified deployment is the target of the regression suite. Do not deploy another contract merely to run tests.
 
-### Localnet
+Any future deployment must be explicitly authorized and use the Nile testnet only.
 
-For local development and testing, start a private TRON network using either TronBox Runtime Environment (TRE) or TVMJS client.
+Regression testing
 
-#### TronBox Runtime Environment (TRE)
+From the repository root:
 
-TRE provides a Docker-based private TRON network. Get the image and startup instructions at https://hub.docker.com/r/tronbox/tre.
+npm test
 
-#### TVMJS client
+The unified test runner uses the deployed address recorded in the compiled TRC20 artifact and reads the test wallet locally.
 
-[`@tvmjs/client`](https://www.npmjs.com/package/@tvmjs/client) provides a TRE-compatible local TRON development node. With Node.js 20 or later installed, install the client and start it:
+The build artifact must therefore be available and contain the correct Nile deployment address before testing.
 
-```shell
-npm install --global @tvmjs/client
-tvmjs
-```
+Security
 
-Both options serve the local network at `http://127.0.0.1:9090` and work with the project's `development` configuration.
+- Never commit private keys, seed phrases or wallet files.
+- Keep ".env" and ".test-wallet.json" local.
+- Verify the target network and contract address before sending transactions.
+- Review generated reports before publishing them.
+- Test only against authorized Nile testnet accounts and contracts.
 
-To deploy your contracts to Localnet, keep the node running and run the following in another terminal:
+Deployment evidence
 
-```shell
-tronbox migrate
-```
-
-## Testing
-
-To test your contracts, you can run the following:
-
-```shell
-tronbox test --network <mainnet|shasta|nile|development>
-```
-
-## Work with EVM
-
-TronBox supports deploying contracts on EVM-compatible blockchains.
-
-For more information, please refer to: https://tronbox.io/docs/guides/work-with-evm
-
-## Additional Resources
-
-For further learning, visit the official TronBox site at https://tronbox.io
+The project includes a regression report documenting the executed checks and transaction results. A successful regression suite is not a substitute for an independent smart-contract security audit.

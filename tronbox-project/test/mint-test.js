@@ -6,7 +6,7 @@ async function main() {
   const fs = require("fs");
 
   const ARTIFACT = require("./build/contracts/TRC20.json");
-  const CONTRACT = "TTq2RXEezqmtkrMUQv5yG5Vnp8etFEW3Hs";
+  const CONTRACT = require("./contract-address");
 
   if (!process.env.PRIVATE_KEY_NILE) {
     throw new Error("PRIVATE_KEY_NILE missing");

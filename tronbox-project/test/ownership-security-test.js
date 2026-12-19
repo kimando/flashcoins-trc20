@@ -3,7 +3,7 @@ require("dotenv").config();
 const fs = require("fs");
 const { TronWeb } = require("tronweb");
 
-const CONTRACT = "TTq2RXEezqmtkrMUQv5yG5Vnp8etFEW3Hs";
+const CONTRACT = require("./contract-address");
 
 // All amounts are in base units (6 decimals)
 const MINT_AMOUNT = 1000000n;

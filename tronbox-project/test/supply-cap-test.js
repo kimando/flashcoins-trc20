@@ -6,7 +6,7 @@ async function main() {
   const wallet = require("./.test-wallet.json");
   const artifact = require("./build/contracts/TRC20.json");
 
-  const ADDRESS = "TTq2RXEezqmtkrMUQv5yG5Vnp8etFEW3Hs";
+  const ADDRESS = require("./contract-address");
 
   const tron = new TronWeb({
     fullHost: "https://nile.trongrid.io",
