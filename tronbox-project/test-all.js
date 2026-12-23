@@ -82,25 +82,62 @@ async function confirmTransaction(tron, txid) {
     throw new Error("Transaction ID unavailable");
   }
 
+  let lastLookupError = null;
+
   for (let i = 0; i < 40; i++) {
     await new Promise(resolve =>
       setTimeout(resolve, 2000)
     );
 
-    const info = await tron.trx.getTransactionInfo(txid);
+    let info;
 
-    if (info && info.id && info.receipt?.result) {
-      const status = info.receipt.result;
+    try {
+      info = await tron.trx.getTransactionInfo(txid);
+      lastLookupError = null;
+    } catch (error) {
+      lastLookupError = String(error?.message || error);
+      continue;
+    }
 
-      transactions.push({
-        txid,
-        status
-      });
+    if (info && info.id) {
+      const status = info.receipt?.result || "UNKNOWN";
+
+      const record = transactions.find(
+        item => item.txid === txid
+      );
+
+      const confirmed =
+        status === "SUCCESS" || status === "FAILED";
+
+      if (record) {
+        record.status = confirmed ? status : "CONFIRMATION_UNKNOWN";
+        record.confirmed = confirmed;
+        if (!confirmed) {
+          record.confirmationError =
+            "Transaction receipt did not contain a definitive result";
+        }
+      } else {
+        transactions.push({
+          txid,
+          status: confirmed ? status : "CONFIRMATION_UNKNOWN",
+          confirmed,
+          ...(confirmed ? {} : {
+            confirmationError:
+              "Transaction receipt did not contain a definitive result"
+          })
+        });
+      }
+
+      if (!confirmed) {
+        lastLookupError =
+          "Transaction receipt returned without a definitive result";
+        continue;
+      }
 
       if (status !== "SUCCESS") {
         throw new Error(
-          "Transaction failed: " + txid +
-          " (" + status + ")"
+          "Transaction did not confirm successfully: " +
+          txid + " (" + status + ")"
         );
       }
 
@@ -108,41 +145,301 @@ async function confirmTransaction(tron, txid) {
     }
   }
 
+  const record = transactions.find(
+    item => item.txid === txid
+  );
+
+  if (record) {
+    record.status = "CONFIRMATION_UNKNOWN";
+    record.confirmed = false;
+    record.confirmationError =
+      lastLookupError ||
+      "No confirmed transaction receipt returned within polling window";
+  }
+
   throw new Error(
-    "Transaction confirmation timeout: " + txid
+    "Transaction confirmation unresolved: " +
+    txid +
+    (
+      lastLookupError
+        ? " (Last lookup error: " + lastLookupError + ")"
+        : ""
+    )
   );
 }
 
 async function send(tron, method, from) {
-  const tx = await method.send({
-    from,
-    feeLimit: 100000000
-  });
+  let tx;
+
+  try {
+    tx = await method.send({
+      from,
+      feeLimit: 100000000
+    });
+  } catch (error) {
+    transactions.push({
+      txid: null,
+      status: "CONFIRMATION_UNKNOWN",
+      confirmed: false,
+      confirmationError:
+        "Submission outcome is ambiguous: " +
+        String(error?.message || error)
+    });
+
+    throw new Error(
+      "Transaction submission outcome is unknown; " +
+      "automatic cleanup must be skipped pending manual review"
+    );
+  }
 
   const txid = getTxId(tx);
+
+  if (!txid) {
+    transactions.push({
+      txid: null,
+      status: "CONFIRMATION_UNKNOWN",
+      confirmed: false,
+      confirmationError:
+        "Transaction submission returned without a recognisable transaction ID"
+    });
+
+    throw new Error(
+      "Transaction submitted but transaction ID unavailable; " +
+      "automatic cleanup must be skipped pending manual review"
+    );
+  }
+
+  transactions.push({
+    txid,
+    status: "SUBMITTED",
+    confirmed: false
+  });
 
   await confirmTransaction(tron, txid);
 
   return txid;
 }
 
-async function expectRejected(label, action) {
-  let rejected = false;
 
+async function cleanupRegressionState(
+  testWeb,
+  ownerContract,
+  testContract,
+  ownerAddress,
+  testAddress,
+  baseline
+) {
+  const cleanup = {
+    attempted: true,
+    passed: false,
+    checks: [],
+    errors: [],
+    finalState: {}
+  };
+
+  function record(name, passed, detail) {
+    cleanup.checks.push({
+      name,
+      passed: Boolean(passed),
+      detail: String(detail)
+    });
+
+    console.log(
+      `${passed ? "PASS" : "FAIL"} | CLEANUP: ${name} | ${detail}`
+    );
+  }
+
+  // Restore only transferable balance above the original baseline.
+  try {
+    const currentBalance = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
+
+    if (currentBalance > baseline.testBalance) {
+      const excess = currentBalance - baseline.testBalance;
+
+      await send(
+        testWeb,
+        testContract.transfer(
+          ownerAddress,
+          excess.toString()
+        ),
+        testAddress
+      );
+    }
+
+    const restoredBalance = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
+
+    record(
+      "Test wallet balance restored",
+      restoredBalance === baseline.testBalance,
+      format(restoredBalance)
+    );
+  } catch (error) {
+    cleanup.errors.push("Balance restoration: " + error.message);
+    record("Test wallet balance restoration", false, error.message);
+  }
+
+  // Restore the original allowance without changing token supply.
+  try {
+    const currentAllowance = raw(
+      await ownerContract.allowance(
+        testAddress,
+        ownerAddress
+      ).call()
+    );
+
+    if (currentAllowance !== baseline.allowance) {
+      await send(
+        testWeb,
+        testContract.approve(
+          ownerAddress,
+          baseline.allowance.toString()
+        ),
+        testAddress
+      );
+    }
+
+    const restoredAllowance = raw(
+      await ownerContract.allowance(
+        testAddress,
+        ownerAddress
+      ).call()
+    );
+
+    record(
+      "Test wallet allowance restored",
+      restoredAllowance === baseline.allowance,
+      restoredAllowance.toString()
+    );
+  } catch (error) {
+    cleanup.errors.push("Allowance restoration: " + error.message);
+    record("Allowance restoration", false, error.message);
+  }
+
+  // Read final on-chain state independently of the restoration attempts.
+  try {
+    const [
+      finalSupply,
+      finalOwnerBalance,
+      finalTestBalance,
+      finalAllowance,
+      finalOwner
+    ] = await Promise.all([
+      ownerContract.totalSupply().call(),
+      ownerContract.balanceOf(ownerAddress).call(),
+      ownerContract.balanceOf(testAddress).call(),
+      ownerContract.allowance(testAddress, ownerAddress).call(),
+      ownerContract.owner().call()
+    ]);
+
+    cleanup.finalState = {
+      totalSupply: format(finalSupply),
+      ownerBalance: format(finalOwnerBalance),
+      testWalletBalance: format(finalTestBalance),
+      allowance: raw(finalAllowance).toString(),
+      owner: normalizeAddress(finalOwner, testWeb)
+    };
+
+    record(
+      "Final supply within cap",
+      raw(finalSupply) <= MAX_SUPPLY,
+      format(finalSupply)
+    );
+
+    record(
+      "Final total supply restored",
+      raw(finalSupply) === baseline.supply,
+      format(finalSupply)
+    );
+
+    record(
+      "Final owner balance restored",
+      raw(finalOwnerBalance) === baseline.ownerBalance,
+      format(finalOwnerBalance)
+    );
+
+    record(
+      "Final test wallet balance",
+      raw(finalTestBalance) === baseline.testBalance,
+      format(finalTestBalance)
+    );
+
+    record(
+      "Final allowance",
+      raw(finalAllowance) === baseline.allowance,
+      raw(finalAllowance).toString()
+    );
+
+    record(
+      "Ownership unchanged",
+      cleanup.finalState.owner === ownerAddress,
+      cleanup.finalState.owner
+    );
+
+    // Burns are irreversible here. Report the observed supply;
+    // never mint replacement tokens during cleanup.
+    cleanup.finalState.supplyChangeFromBaseline =
+      (raw(finalSupply) - baseline.supply).toString();
+
+  } catch (error) {
+    cleanup.errors.push("Final-state verification: " + error.message);
+    record("Final-state verification", false, error.message);
+  }
+
+  cleanup.passed =
+    cleanup.errors.length === 0 &&
+    cleanup.checks.length > 0 &&
+    cleanup.checks.every(item => item.passed);
+
+  result.cleanup = cleanup;
+
+  return cleanup;
+}
+
+async function expectRejected(label, action) {
   try {
     await action();
   } catch (error) {
-    rejected = true;
+    const message = String(error?.message || error);
+
+    if (
+      message.startsWith(
+        "The call has been reverted or has thrown an error."
+      )
+    ) {
+      check(
+        label,
+        true,
+        "TronWeb reported a contract execution revert"
+      );
+      return;
+    }
+
+    check(
+      label,
+      false,
+      "Rejection not verified; call error: " + message
+    );
+    return;
   }
 
   check(
     label,
-    rejected,
-    rejected
-      ? "Operation rejected"
-      : "Operation unexpectedly accepted"
+    false,
+    "Operation unexpectedly accepted"
   );
 }
+
+const REPORT_PATH = require("path").join(
+  __dirname,
+  "report-" +
+  new Date().toISOString().replace(/[:.]/g, "-") +
+  "-pid" + process.pid +
+  ".json"
+);
 
 async function main() {
   if (!process.env.PRIVATE_KEY_NILE) {
@@ -204,7 +501,8 @@ async function main() {
     initialSupply,
     initialCap,
     initialOwnerBalance,
-    initialTestBalance
+    initialTestBalance,
+    initialAllowance
   ] = await Promise.all([
     ownerContract.name().call(),
     ownerContract.symbol().call(),
@@ -213,7 +511,8 @@ async function main() {
     ownerContract.totalSupply().call(),
     ownerContract.MAX_SUPPLY().call(),
     ownerContract.balanceOf(ownerAddress).call(),
-    ownerContract.balanceOf(testAddress).call()
+    ownerContract.balanceOf(testAddress).call(),
+    ownerContract.allowance(testAddress, ownerAddress).call()
   ]);
 
   check("Token name", name === "TRC-20", name);
@@ -232,411 +531,456 @@ async function main() {
     format(initialCap)
   );
 
-  check(
-    "Initial supply",
-    raw(initialSupply) === INITIAL_SUPPLY,
-    format(initialSupply)
+  const originalSupplyMatches =
+    raw(initialSupply) === INITIAL_SUPPLY;
+
+  checks.push({
+    name: "Original deployment supply",
+    passed: originalSupplyMatches,
+    detail:
+      "Expected: " + format(INITIAL_SUPPLY) +
+      "; observed: " + format(initialSupply)
+  });
+
+  console.log(
+    `${originalSupplyMatches ? "PASS" : "FAIL"} | Original deployment supply | ` +
+    "Expected: " + format(INITIAL_SUPPLY) +
+    "; observed: " + format(initialSupply)
   );
 
   check(
-    "Initial supply allocation",
-    raw(initialOwnerBalance) === INITIAL_SUPPLY &&
+    "Current balance allocation",
+    raw(initialOwnerBalance) === raw(initialSupply) &&
     raw(initialTestBalance) === 0n,
     "Owner: " + format(initialOwnerBalance) +
     "; test wallet: " + format(initialTestBalance)
   );
 
-  // --------------------------------------------------
-  // 1. OWNER-ONLY MINTING
-  // --------------------------------------------------
-
-  console.log("\n===== OWNER-ONLY MINTING =====");
-
-  const supplyBeforeMint = raw(
-    await ownerContract.totalSupply().call()
-  );
-
-  const testBeforeMint = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
-
-  const mintTx = await send(
-    ownerWeb,
-    ownerContract.mint(
-      testAddress,
-      AMOUNT.toString()
-    ),
-    ownerAddress
-  );
-
-  const supplyAfterMint = raw(
-    await ownerContract.totalSupply().call()
-  );
-
-  const testAfterMint = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
+  const baseline = {
+    supply: raw(initialSupply),
+    ownerBalance: raw(initialOwnerBalance),
+    testBalance: raw(initialTestBalance),
+    allowance: raw(initialAllowance)
+  };
 
   check(
-    "Owner can mint",
-    supplyAfterMint - supplyBeforeMint === AMOUNT &&
-    testAfterMint - testBeforeMint === AMOUNT,
-    "Minted 2 tokens; transaction " + mintTx
+    "Initial allowance",
+    baseline.allowance === 0n,
+    baseline.allowance.toString()
   );
 
-  // --------------------------------------------------
-  // 2. MINTING BEYOND THE CAP
-  // --------------------------------------------------
+  let testFailure = null;
+  let cleanupFailure = null;
 
-  console.log("\n===== SUPPLY CAP =====");
+  try {
+    // --------------------------------------------------
+    // 1. OWNER-ONLY MINTING
+    // --------------------------------------------------
 
-  const supplyBeforeCap = raw(
-    await ownerContract.totalSupply().call()
-  );
+    console.log("\n===== OWNER-ONLY MINTING =====");
 
-  const balanceBeforeCap = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
+    const supplyBeforeMint = raw(
+      await ownerContract.totalSupply().call()
+    );
 
-  const excess = MAX_SUPPLY - supplyBeforeCap + 1n;
+    const testBeforeMint = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
 
-  await expectRejected(
-    "Minting beyond MAX_SUPPLY rejected",
-    async () => {
-      await ownerContract.mint(
+    const mintTx = await send(
+      ownerWeb,
+      ownerContract.mint(
         testAddress,
-        excess.toString()
-      ).call({ from: ownerAddress });
+        AMOUNT.toString()
+      ),
+      ownerAddress
+    );
+
+    const supplyAfterMint = raw(
+      await ownerContract.totalSupply().call()
+    );
+
+    const testAfterMint = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
+
+    check(
+      "Owner can mint",
+      supplyAfterMint - supplyBeforeMint === AMOUNT &&
+      testAfterMint - testBeforeMint === AMOUNT,
+      "Minted 2 tokens; transaction " + mintTx
+    );
+
+    // --------------------------------------------------
+    // 2. MINTING BEYOND THE CAP
+    // --------------------------------------------------
+
+    console.log("\n===== SUPPLY CAP =====");
+
+    const supplyBeforeCap = raw(
+      await ownerContract.totalSupply().call()
+    );
+
+    const balanceBeforeCap = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
+
+    const excess = MAX_SUPPLY - supplyBeforeCap + 1n;
+
+    let capRevertVerified = false;
+    let capRevertDetail = "";
+
+    try {
+      await ownerWeb.transactionBuilder.triggerConstantContract(
+        CONTRACT,
+        "mint(address,uint256)",
+        { callValue: 0 },
+        [
+          { type: "address", value: testAddress },
+          { type: "uint256", value: excess.toString() }
+        ],
+        ownerAddress
+      );
+    } catch (error) {
+      capRevertDetail = String(error?.message || error);
+
+      if (capRevertDetail === "REVERT opcode executed") {
+        capRevertVerified = true;
+      } else {
+        throw error;
+      }
     }
-  );
 
-  const supplyAfterCap = raw(
-    await ownerContract.totalSupply().call()
-  );
+    check(
+      "Minting beyond MAX_SUPPLY rejected",
+      capRevertVerified,
+      capRevertVerified
+        ? "Non-broadcasting constant-contract simulation confirmed REVERT"
+        : "Cap rejection was not verified"
+    );
 
-  const balanceAfterCap = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
+    const supplyAfterCap = raw(
+      await ownerContract.totalSupply().call()
+    );
 
-  check(
-    "Cap rejection leaves state unchanged",
-    supplyAfterCap === supplyBeforeCap &&
-    balanceAfterCap === balanceBeforeCap,
-    "Supply and recipient balance unchanged"
-  );
+    const balanceAfterCap = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
 
-  // --------------------------------------------------
-  // 3. UNAUTHORIZED MINTING
-  // --------------------------------------------------
+    check(
+      "Cap rejection leaves state unchanged",
+      supplyAfterCap === supplyBeforeCap &&
+      balanceAfterCap === balanceBeforeCap,
+      "Supply and recipient balance unchanged"
+    );
 
-  console.log("\n===== UNAUTHORIZED MINTING =====");
+    // --------------------------------------------------
+    // 3. UNAUTHORIZED MINTING
+    // --------------------------------------------------
 
-  const supplyBeforeUnauthorized = raw(
-    await ownerContract.totalSupply().call()
-  );
+    console.log("\n===== UNAUTHORIZED MINTING =====");
 
-  const balanceBeforeUnauthorized = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
+    const supplyBeforeUnauthorized = raw(
+      await ownerContract.totalSupply().call()
+    );
 
-  await expectRejected(
-    "Non-owner mint rejected",
-    async () => {
-      await testContract.mint(
+    const balanceBeforeUnauthorized = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
+
+    let unauthorizedRevertVerified = false;
+
+    try {
+      await testWeb.transactionBuilder.triggerConstantContract(
+        CONTRACT,
+        "mint(address,uint256)",
+        { callValue: 0 },
+        [
+          { type: "address", value: testAddress },
+          { type: "uint256", value: UNIT.toString() }
+        ],
+        testAddress
+      );
+    } catch (error) {
+      const message = String(error?.message || error);
+
+      if (message === "REVERT opcode executed") {
+        unauthorizedRevertVerified = true;
+      } else {
+        throw error;
+      }
+    }
+
+    check(
+      "Non-owner mint rejected",
+      unauthorizedRevertVerified,
+      unauthorizedRevertVerified
+        ? "Test-wallet constant-contract simulation confirmed REVERT"
+        : "Unauthorized mint rejection was not verified"
+    );
+
+    const supplyAfterUnauthorized = raw(
+      await ownerContract.totalSupply().call()
+    );
+
+    const balanceAfterUnauthorized = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
+
+    check(
+      "Unauthorized mint leaves state unchanged",
+      supplyAfterUnauthorized === supplyBeforeUnauthorized &&
+      balanceAfterUnauthorized === balanceBeforeUnauthorized,
+      "Supply and recipient balance unchanged"
+    );
+
+    // --------------------------------------------------
+    // 4. TRANSFERS AND ALLOWANCES
+    // --------------------------------------------------
+
+    console.log("\n===== TRANSFERS AND ALLOWANCES =====");
+
+    const ownerBeforeTransfer = raw(
+      await ownerContract.balanceOf(ownerAddress).call()
+    );
+
+    const walletBeforeTransfer = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
+
+    const supplyBeforeTransfer = raw(
+      await ownerContract.totalSupply().call()
+    );
+
+    const transferTx = await send(
+      ownerWeb,
+      ownerContract.transfer(
         testAddress,
-        UNIT.toString()
-      ).call({ from: testAddress });
-    }
-  );
-
-  const supplyAfterUnauthorized = raw(
-    await ownerContract.totalSupply().call()
-  );
-
-  const balanceAfterUnauthorized = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
-
-  check(
-    "Unauthorized mint leaves state unchanged",
-    supplyAfterUnauthorized === supplyBeforeUnauthorized &&
-    balanceAfterUnauthorized === balanceBeforeUnauthorized,
-    "Supply and recipient balance unchanged"
-  );
-
-  // --------------------------------------------------
-  // 4. TRANSFERS AND ALLOWANCES
-  // --------------------------------------------------
-
-  console.log("\n===== TRANSFERS AND ALLOWANCES =====");
-
-  const ownerBeforeTransfer = raw(
-    await ownerContract.balanceOf(ownerAddress).call()
-  );
-
-  const walletBeforeTransfer = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
-
-  const supplyBeforeTransfer = raw(
-    await ownerContract.totalSupply().call()
-  );
-
-  const transferTx = await send(
-    ownerWeb,
-    ownerContract.transfer(
-      testAddress,
-      TRANSFER_AMOUNT.toString()
-    ),
-    ownerAddress
-  );
-
-  const ownerAfterTransfer = raw(
-    await ownerContract.balanceOf(ownerAddress).call()
-  );
-
-  const walletAfterTransfer = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
-
-  check(
-    "Token transfer",
-    ownerBeforeTransfer - ownerAfterTransfer === TRANSFER_AMOUNT &&
-    walletAfterTransfer - walletBeforeTransfer === TRANSFER_AMOUNT,
-    "Transferred 5 tokens; transaction " + transferTx
-  );
-
-  await send(
-    testWeb,
-    testContract.approve(
-      ownerAddress,
-      ALLOWANCE_AMOUNT.toString()
-    ),
-    testAddress
-  );
-
-  const allowanceBefore = raw(
-    await ownerContract.allowance(
-      testAddress,
+        TRANSFER_AMOUNT.toString()
+      ),
       ownerAddress
-    ).call()
-  );
+    );
 
-  check(
-    "Approval allowance",
-    allowanceBefore === ALLOWANCE_AMOUNT,
-    format(allowanceBefore)
-  );
+    const ownerAfterTransfer = raw(
+      await ownerContract.balanceOf(ownerAddress).call()
+    );
 
-  const walletBeforeTransferFrom = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
+    const walletAfterTransfer = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
 
-  const ownerBeforeTransferFrom = raw(
-    await ownerContract.balanceOf(ownerAddress).call()
-  );
+    check(
+      "Token transfer",
+      ownerBeforeTransfer - ownerAfterTransfer === TRANSFER_AMOUNT &&
+      walletAfterTransfer - walletBeforeTransfer === TRANSFER_AMOUNT,
+      "Transferred 5 tokens; transaction " + transferTx
+    );
 
-  const transferFromTx = await send(
-    ownerWeb,
-    ownerContract.transferFrom(
-      testAddress,
-      ownerAddress,
-      ALLOWANCE_AMOUNT.toString()
-    ),
-    ownerAddress
-  );
-
-  const walletAfterTransferFrom = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
-
-  const ownerAfterTransferFrom = raw(
-    await ownerContract.balanceOf(ownerAddress).call()
-  );
-
-  const allowanceAfter = raw(
-    await ownerContract.allowance(
-      testAddress,
-      ownerAddress
-    ).call()
-  );
-
-  check(
-    "transferFrom accounting",
-    walletBeforeTransferFrom - walletAfterTransferFrom === ALLOWANCE_AMOUNT &&
-    ownerAfterTransferFrom - ownerBeforeTransferFrom === ALLOWANCE_AMOUNT,
-    "Transferred 2 approved tokens; transaction " + transferFromTx
-  );
-
-  check(
-    "Allowance consumed",
-    allowanceAfter === 0n,
-    "Remaining allowance: " + allowanceAfter.toString()
-  );
-
-  // --------------------------------------------------
-  // 5. BURN AND TOTAL-SUPPLY ACCOUNTING
-  // --------------------------------------------------
-
-  console.log("\n===== BURNING AND SUPPLY ACCOUNTING =====");
-
-  const supplyBeforeBurn = raw(
-    await ownerContract.totalSupply().call()
-  );
-
-  const walletBeforeBurn = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
-
-  await send(
-    testWeb,
-    testContract.burn(UNIT.toString()),
-    testAddress
-  );
-
-  const supplyAfterBurn = raw(
-    await ownerContract.totalSupply().call()
-  );
-
-  const walletAfterBurn = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
-
-  check(
-    "Holder burn",
-    supplyBeforeBurn - supplyAfterBurn === UNIT &&
-    walletBeforeBurn - walletAfterBurn === UNIT,
-    "Burned 1 token"
-  );
-
-  // Approve one token for burnFrom.
-  await send(
-    testWeb,
-    testContract.approve(
-      ownerAddress,
-      UNIT.toString()
-    ),
-    testAddress
-  );
-
-  const supplyBeforeBurnFrom = raw(
-    await ownerContract.totalSupply().call()
-  );
-
-  const walletBeforeBurnFrom = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
-
-  const burnFromTx = await send(
-    ownerWeb,
-    ownerContract.burnFrom(
-      testAddress,
-      UNIT.toString()
-    ),
-    ownerAddress
-  );
-
-  const supplyAfterBurnFrom = raw(
-    await ownerContract.totalSupply().call()
-  );
-
-  const walletAfterBurnFrom = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
-
-  const finalAllowance = raw(
-    await ownerContract.allowance(
-      testAddress,
-      ownerAddress
-    ).call()
-  );
-
-  check(
-    "Approved burnFrom",
-    supplyBeforeBurnFrom - supplyAfterBurnFrom === UNIT &&
-    walletBeforeBurnFrom - walletAfterBurnFrom === UNIT,
-    "Burned 1 approved token; transaction " + burnFromTx
-  );
-
-  check(
-    "burnFrom allowance consumed",
-    finalAllowance === 0n,
-    "Remaining allowance: " + finalAllowance.toString()
-  );
-
-  // --------------------------------------------------
-  // 6. RESTORE TEST WALLET BALANCE
-  // --------------------------------------------------
-
-  console.log("\n===== RESTORING TEST BALANCES =====");
-
-  const remainingWalletBalance = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
-
-  if (remainingWalletBalance > 0n) {
     await send(
       testWeb,
-      testContract.transfer(
+      testContract.approve(
         ownerAddress,
-        remainingWalletBalance.toString()
+        ALLOWANCE_AMOUNT.toString()
       ),
       testAddress
     );
+
+    const allowanceBefore = raw(
+      await ownerContract.allowance(
+        testAddress,
+        ownerAddress
+      ).call()
+    );
+
+    check(
+      "Approval allowance",
+      allowanceBefore === ALLOWANCE_AMOUNT,
+      format(allowanceBefore)
+    );
+
+    const walletBeforeTransferFrom = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
+
+    const ownerBeforeTransferFrom = raw(
+      await ownerContract.balanceOf(ownerAddress).call()
+    );
+
+    const transferFromTx = await send(
+      ownerWeb,
+      ownerContract.transferFrom(
+        testAddress,
+        ownerAddress,
+        ALLOWANCE_AMOUNT.toString()
+      ),
+      ownerAddress
+    );
+
+    const walletAfterTransferFrom = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
+
+    const ownerAfterTransferFrom = raw(
+      await ownerContract.balanceOf(ownerAddress).call()
+    );
+
+    const allowanceAfter = raw(
+      await ownerContract.allowance(
+        testAddress,
+        ownerAddress
+      ).call()
+    );
+
+    check(
+      "transferFrom accounting",
+      walletBeforeTransferFrom - walletAfterTransferFrom === ALLOWANCE_AMOUNT &&
+      ownerAfterTransferFrom - ownerBeforeTransferFrom === ALLOWANCE_AMOUNT,
+      "Transferred 2 approved tokens; transaction " + transferFromTx
+    );
+
+    check(
+      "Allowance consumed",
+      allowanceAfter === 0n,
+      "Remaining allowance: " + allowanceAfter.toString()
+    );
+
+    // --------------------------------------------------
+    // 5. BURN AND TOTAL-SUPPLY ACCOUNTING
+    // --------------------------------------------------
+
+    console.log("\n===== BURNING AND SUPPLY ACCOUNTING =====");
+
+    const supplyBeforeBurn = raw(
+      await ownerContract.totalSupply().call()
+    );
+
+    const walletBeforeBurn = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
+
+    await send(
+      testWeb,
+      testContract.burn(UNIT.toString()),
+      testAddress
+    );
+
+    const supplyAfterBurn = raw(
+      await ownerContract.totalSupply().call()
+    );
+
+    const walletAfterBurn = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
+
+    check(
+      "Holder burn",
+      supplyBeforeBurn - supplyAfterBurn === UNIT &&
+      walletBeforeBurn - walletAfterBurn === UNIT,
+      "Burned 1 token"
+    );
+
+    // Approve one token for burnFrom.
+    await send(
+      testWeb,
+      testContract.approve(
+        ownerAddress,
+        UNIT.toString()
+      ),
+      testAddress
+    );
+
+    const supplyBeforeBurnFrom = raw(
+      await ownerContract.totalSupply().call()
+    );
+
+    const walletBeforeBurnFrom = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
+
+    const burnFromTx = await send(
+      ownerWeb,
+      ownerContract.burnFrom(
+        testAddress,
+        UNIT.toString()
+      ),
+      ownerAddress
+    );
+
+    const supplyAfterBurnFrom = raw(
+      await ownerContract.totalSupply().call()
+    );
+
+    const walletAfterBurnFrom = raw(
+      await ownerContract.balanceOf(testAddress).call()
+    );
+
+    const finalAllowance = raw(
+      await ownerContract.allowance(
+        testAddress,
+        ownerAddress
+      ).call()
+    );
+
+    check(
+      "Approved burnFrom",
+      supplyBeforeBurnFrom - supplyAfterBurnFrom === UNIT &&
+      walletBeforeBurnFrom - walletAfterBurnFrom === UNIT,
+      "Burned 1 approved token; transaction " + burnFromTx
+    );
+
+    check(
+      "burnFrom allowance consumed",
+      finalAllowance === 0n,
+      "Remaining allowance: " + finalAllowance.toString()
+    );
+
+  } catch (error) {
+    testFailure = error;
+    console.error("\\nREGRESSION TEST FAILURE:", error.message);
+  } finally {
+    try {
+      const unresolvedTransaction = transactions.some(
+        item => item.confirmed === false
+      );
+
+      if (unresolvedTransaction) {
+        throw new Error(
+          "Cleanup skipped: a submitted transaction remains unconfirmed. " +
+          "Review its transaction ID and on-chain status before proceeding."
+        );
+      }
+
+      await cleanupRegressionState(
+        testWeb,
+        ownerContract,
+        testContract,
+        ownerAddress,
+        testAddress,
+        baseline
+      );
+    } catch (error) {
+      cleanupFailure = error;
+      console.error("\\nCLEANUP FAILURE:", error.message);
+
+      const cleanupSkipped =
+        error.message.startsWith("Cleanup skipped:");
+
+      result.cleanup = {
+        attempted: !cleanupSkipped,
+        passed: false,
+        skipped: cleanupSkipped,
+        errors: [error.message]
+      };
+    }
   }
 
-  const finalSupply = raw(
-    await ownerContract.totalSupply().call()
-  );
+  if (testFailure) {
+    result.error = testFailure.message;
+  }
 
-  const finalOwnerBalance = raw(
-    await ownerContract.balanceOf(ownerAddress).call()
-  );
-
-  const finalTestBalance = raw(
-    await ownerContract.balanceOf(testAddress).call()
-  );
-
-  check(
-    "Final supply does not exceed MAX_SUPPLY",
-    finalSupply <= MAX_SUPPLY,
-    format(finalSupply) + " / " + format(MAX_SUPPLY)
-  );
-
-  const finalOwner = normalizeAddress(
-    await ownerContract.owner().call(),
-    ownerWeb
-  );
-
-  check(
-    "Final total supply restored",
-    finalSupply === INITIAL_SUPPLY,
-    format(finalSupply)
-  );
-
-  check(
-    "Final owner balance restored",
-    finalOwnerBalance === INITIAL_SUPPLY,
-    format(finalOwnerBalance)
-  );
-
-  check(
-    "Final test wallet balance",
-    finalTestBalance === 0n,
-    format(finalTestBalance)
-  );
-
-  check(
-    "Ownership unchanged",
-    finalOwner === ownerAddress,
-    finalOwner
-  );
-
-  check(
-    "Final supply accounting",
-    finalOwnerBalance + finalTestBalance === finalSupply,
-    "Account balances equal total supply"
-  );
+  if (cleanupFailure) {
+    result.cleanupError = cleanupFailure.message;
+  }
 
   result.deployer = ownerAddress;
   result.testWallet = testAddress;
@@ -647,17 +991,22 @@ async function main() {
     decimals: Number(decimals),
     initialSupply: format(INITIAL_SUPPLY),
     maxSupply: format(MAX_SUPPLY),
-    finalSupply: format(finalSupply)
+    finalSupply:
+      result.cleanup?.finalState?.totalSupply ?? "UNAVAILABLE"
   };
 
-  result.overall = checks.every(item => item.passed)
-    ? "PASS"
-    : "CHECK REQUIRED";
+  result.overall =
+    !testFailure &&
+    !cleanupFailure &&
+    result.cleanup?.passed === true &&
+    checks.every(item => item.passed)
+      ? "PASS"
+      : "CHECK REQUIRED";
 
   result.completedAt = new Date().toISOString();
 
   fs.writeFileSync(
-    path.join(__dirname, "report.json"),
+    REPORT_PATH,
     JSON.stringify(result, null, 2)
   );
 
@@ -672,7 +1021,7 @@ async function main() {
   console.log("\nOVERALL:", result.overall);
   console.log("Checks:", checks.length);
   console.log("Transactions:", transactions.length);
-  console.log("Report: report.json");
+  console.log("Report:", path.basename(REPORT_PATH));
 
   if (result.overall !== "PASS") {
     process.exitCode = 1;
@@ -688,7 +1037,7 @@ main().catch(error => {
 
   try {
     fs.writeFileSync(
-      path.join(__dirname, "report.json"),
+      REPORT_PATH,
       JSON.stringify(result, null, 2)
     );
   } catch (_) {}
